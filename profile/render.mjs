@@ -8,11 +8,15 @@ import { lineCols, lineCells, LINE_ROWS } from './lib/pixelfont.mjs';
 import { resolveIcon, iconSvg, readable } from './lib/icons.mjs';
 import { loadPhoto, GRID } from './lib/photo.mjs';
 import { loadData } from './lib/data.mjs';
+import { loadLogo } from './lib/logo.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const cfg = JSON.parse(await readFile(join(root, 'profile', 'config.json'), 'utf8'));
 const data = await loadData(root, cfg);
 const photo = await loadPhoto(root, cfg.photo || {});
+// project logos, prepared once per theme (see lib/logo.mjs)
+const logos = {};
+for (const p of cfg.projects || []) if (p.logo) logos[p.name] = await loadLogo(root, p.logo, { light: cfg.theme.light.text, dark: cfg.theme.dark.text });
 const FULL = 1280;
 const HALF = 630;
 
@@ -712,14 +716,24 @@ function projectsHeading(t) {
 
 function project(p, i) {
   return (t) => {
-    const W = HALF, H = 240;
-    const c = new Card({ w: W, h: H, theme: t, cycle: 12, title: `${p.name}: ${p.description}` });
+    const W = HALF;
+    // description: two lines at 19px, or up to three at 18px when it needs the room
+    const two = wrap(p.description, 19, W - 80, 3);
+    const desc = two.length <= 2 ? { size: 19, lh: 28, lines: two } : { size: 18, lh: 26, lines: wrap(p.description, 18, W - 80, 3) };
+    const H = 240 + (desc.lines.length - 2) * desc.lh;
+    const c = new Card({ w: W, h: H, theme: t, cycle: 12, title: `${p.name}: ${p.details || p.description}` });
     const pop = c.pop('sq', 0);
     const fade = c.pop('fadeIn', 5, { from: 'opacity:0;transform:translateY(6px)', over: 'opacity:1;transform:translateY(-1px)', rest: 'opacity:1;transform:translateY(0)' });
-    // 3x3 square "repo" mark
-    for (let k = 0; k < 9; k++) {
-      const shade = t.filled[[3, 2, 1, 2, 3, 2, 1, 2, 3][k]];
-      c.add(`<rect x="${40 + (k % 3) * 11}" y="${38 + Math.floor(k / 3) * 11}" width="9" height="9" rx="2" fill="${shade}" class="${c.anim(pop, k * 0.06)}"/>`);
+    const logo = logos[p.name]?.[t.mode];
+    if (logo) {
+      // the project's own logo, already adapted to this theme and embedded (no outside file)
+      c.add(`<image href="${logo}" x="34" y="30" width="46" height="46" class="${c.anim(pop, 0)}"/>`);
+    } else {
+      // 3x3 square "repo" mark
+      for (let k = 0; k < 9; k++) {
+        const shade = t.filled[[3, 2, 1, 2, 3, 2, 1, 2, 3][k]];
+        c.add(`<rect x="${40 + (k % 3) * 11}" y="${38 + Math.floor(k / 3) * 11}" width="9" height="9" rx="2" fill="${shade}" class="${c.anim(pop, k * 0.06)}"/>`);
+      }
     }
     let badgeW = 0;
     if (p.placeholder) {
@@ -729,10 +743,10 @@ function project(p, i) {
       c.add(c.text(label, W - 36 - badgeW + 11, 57, { size: 14, fill: t.accent }));
     }
     c.add(c.text(truncate(p.name, 26, W - 92 - 40 - badgeW - 10), 92, 66, { size: 26, weight: 700, cls: c.anim(fade, 0) }));
-    wrap(p.description, 19, W - 80, 2).forEach((line, k) => c.add(c.text(line, 40, 120 + k * 28, { size: 19, fill: t.muted, cls: c.anim(fade, 0.15 + k * 0.1) })));
+    desc.lines.forEach((line, k) => c.add(c.text(line, 40, 118 + k * desc.lh, { size: desc.size, fill: t.muted, cls: c.anim(fade, 0.15 + k * 0.1) })));
     // language square + tags
     let x = 40;
-    const y = 200;
+    const y = H - 40;
     if (p.language) {
       const color = langColor(p.language) || t.accent;
       c.add(`<rect x="${x}" y="${y - 15}" width="16" height="16" rx="3" fill="${color}" class="${c.anim(pop, 0.5)}"/>`);
@@ -835,7 +849,7 @@ const cards = [
     ? [{ file: 'weekly', build: weekly, alt: (() => { const w = weeklyStats(); return `Ritmo semanal${sampleNote}: día más activo ${w.best >= 0 ? WEEKDAYS[w.best] : 'sin datos'}, ${(Math.round(w.perWeek * 10) / 10).toLocaleString('es-DO')} contribuciones por semana de promedio, ${w.weekdaysShare}% de lunes a viernes`; })() }]
     : []),
   ...(projects.length ? [{ file: 'projects', build: projectsHeading, alt: 'Proyectos' }] : []),
-  ...projects.map((p, i) => ({ file: `project-${i + 1}`, build: project(p, i), alt: `${p.name}: ${p.description}`, href: p.url })),
+  ...projects.map((p, i) => ({ file: `project-${i + 1}`, build: project(p, i), alt: `${p.name}: ${p.details || p.description}`, href: p.url })),
   ...links.map((l, i) => ({ file: `link-${i + 1}`, build: link(l), alt: l.label, href: l.url })),
   { file: 'footer', build: footer, alt: `git push origin main: Todo actualizado. Última actualización: ${fmtDay(new Date().toISOString().slice(0, 10))}` },
 ];
@@ -907,7 +921,7 @@ const textVersion = () => {
     out.push(ul([...by].map(([cat, names]) => `${e(cat)}: ${e(names.join(', '))}`)));
   } else out.push(`<p>${e(list.map((x) => x.name).join(', '))}</p>`);
   if (projects.length) {
-    out.push('<p><strong>Proyectos</strong></p>', ul(projects.map((p) => `${a(p.url, p.name)}: ${e(p.description)}`)));
+    out.push('<p><strong>Proyectos</strong></p>', ul(projects.map((p) => `${a(p.url, p.name)}: ${e(p.details || p.description)}`)));
   }
   out.push('<p><strong>Contacto</strong><br>' + links.map((l) => a(l.url, l.label)).join(' · ') + '</p>', '', '</details>');
   return out.join('\n');

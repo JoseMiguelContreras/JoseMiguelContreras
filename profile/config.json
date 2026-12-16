@@ -8,7 +8,7 @@
     "weekly: true muestra la tarjeta \"Ritmo semanal\" (contribuciones por día de la semana del último año); false la quita.",
     "languages: mode \"perRepo\" hace que cada repositorio público cuente igual (así una carpeta venv/ o librerías subidas en un repo no inflan un lenguaje) y deja fuera el repositorio del perfil; \"bytes\" usa los totales de GitHub por tamaño. excludeRepos deja fuera otros repositorios por nombre.",
     "photo: focus {x, y} son los píxeles de la foto en el centro del recorte; zoom (0.2-1) es la parte del lado corto que entra (cerca de 1 = medio cuerpo). detail es cuántos subpíxeles promedia cada cuadro (más = más suave). contrastAmount (0-1) mezcla el contraste local con la foto original; toneRows (0-1) toma los tonos de la parte de arriba (la cabeza); toneMix (0-1) mezcla ecualización y escala lineal; bodyFloor sube el tono mínimo del cuerpo para que el traje no sea un bloque. sharpen (0-1) da nitidez a ojos, cejas y boca.",
-    "projects: hasta 4. Los que tienen \"placeholder\": true no se publican (y sin ninguno real la sección entera desaparece); pon showPlaceholderProjects en true solo para verlos en la vista previa. Para un repositorio privado o de una organización usa como url tu perfil (https://github.com/JoseMiguelContreras) o null para una tarjeta sin enlace.",
+    "projects: hasta 4. Los que tienen \"placeholder\": true no se publican (y sin ninguno real la sección entera desaparece); pon showPlaceholderProjects en true solo para verlos en la vista previa. Para un repositorio privado o de una organización usa como url tu perfil (https://github.com/JoseMiguelContreras) o null para una tarjeta sin enlace. logo (opcional) es la ruta a una imagen del logo: el fondo blanco se quita y las partes negras toman el color del texto en cada modo. description va en la tarjeta (corta); details, si existe, es la versión larga para el texto alternativo y la versión en texto.",
     "stack: hasta 16 herramientas agrupadas por área ({\"área\": [herramientas]}); cada área sale como un grupo con su etiqueta, en filas de 8. Un nombre simple busca el logo en simple-icons; usa {\"name\": \"...\", \"icon\": \"slug\"} para forzar un slug, o \"icon\": null para dibujar un icono de línea. También acepta una lista simple sin áreas.",
     "theme: paleta azul en claro y oscuro; squares va de vacío a lleno. Para otro color, reconstruye las cinco tonalidades a partir de él."
   ],
@@ -114,8 +114,10 @@
   "projects": [
     {
       "name": "Condúcete App",
+      "logo": "profile/logo-condecetejpg.jpg",
       "url": null,
-      "description": "App móvil multiplataforma de educación vial para República Dominicana, con simulacros y mapas.",
+      "description": "Educación vial en RD: prepara el examen de licencia con simulador de manejo, quizzes de leyes y señales, mapa de riesgo y recordatorios.",
+      "details": "App de educación vial para República Dominicana que ayuda a preparar el examen de licencia y a mejorar los conocimientos de tránsito: simulador de manejo tipo videojuego, quizzes interactivos de leyes y señales, mapa inteligente con zonas de riesgo e inundaciones y comercios aliados con descuentos, puntos canjeables por beneficios y recordatorios de licencia, seguro y marbete.",
       "language": "Dart",
       "tags": ["flutter", "flask", "postgresql"],
       "placeholder": false

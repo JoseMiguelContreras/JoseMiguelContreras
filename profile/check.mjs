@@ -79,7 +79,8 @@ function githubSafe(svg) {
   if (/<foreignObject/i.test(svg)) problems.push('contains <foreignObject>');
   if (/\son[a-z]+\s*=/i.test(svg)) problems.push('has an event handler attribute');
   if (/:hover/.test(svg)) problems.push('uses :hover');
-  for (const m of svg.matchAll(/(?:xlink:)?href\s*=\s*"([^"]*)"/g)) if (!m[1].startsWith('#')) problems.push(`outside reference ${m[1].slice(0, 40)}`);
+  // only in-document references, or images embedded as data URIs
+  for (const m of svg.matchAll(/(?:xlink:)?href\s*=\s*"([^"]*)"/g)) if (!m[1].startsWith('#') && !/^data:image\/(png|jpeg|webp);base64,/.test(m[1])) problems.push(`outside reference ${m[1].slice(0, 40)}`);
   for (const m of svg.matchAll(/url\(\s*([^)]*)\)/g)) {
     const u = m[1].replace(/['"]/g, '');
     if (!u.startsWith('#') && !u.startsWith('data:')) problems.push(`outside url(${u.slice(0, 40)})`);

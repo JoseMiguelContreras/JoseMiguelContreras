@@ -35,7 +35,7 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" alt="Proyectos" width="100%"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" alt="Condúcete App: App móvil multiplataforma de educación vial para República Dominicana, con simulacros y mapas." width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" alt="Condúcete App: App de educación vial para República Dominicana que ayuda a preparar el examen de licencia y a mejorar los conocimientos de tránsito: simulador de manejo tipo videojuego, quizzes interactivos de leyes y señales, mapa inteligente con zonas de riesgo e inundaciones y comercios aliados con descuentos, puntos canjeables por beneficios y recordatorios de licencia, seguro y marbete." width="49%"></picture>
 </p>
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/chapter-contacto-dark.svg"><img src="profile/cards/chapter-contacto-light.svg" alt="Capítulo 04: contacto" width="100%"></picture>
@@ -78,7 +78,7 @@
 </ul>
 <p><strong>Proyectos</strong></p>
 <ul>
-<li>Condúcete App: App móvil multiplataforma de educación vial para República Dominicana, con simulacros y mapas.</li>
+<li>Condúcete App: App de educación vial para República Dominicana que ayuda a preparar el examen de licencia y a mejorar los conocimientos de tránsito: simulador de manejo tipo videojuego, quizzes interactivos de leyes y señales, mapa inteligente con zonas de riesgo e inundaciones y comercios aliados con descuentos, puntos canjeables por beneficios y recordatorios de licencia, seguro y marbete.</li>
 </ul>
 <p><strong>Contacto</strong><br><a href="https://instagram.com/jose_miguel_d.c">Instagram</a> · <a href="https://github.com/JoseMiguelContreras">GitHub</a> · <a href="https://www.linkedin.com/in/desarrollo-software-backend">LinkedIn</a> · <a href="mailto:josemigueldurancontreras@outlook.com">Correo</a></p>
 
