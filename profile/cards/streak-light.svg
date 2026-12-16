@@ -107,7 +107,7 @@ text{font-family:'JBM',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font
 <text x="188" y="278" font-size="15" fill="#52657E">Más</text>
 <rect x="246" y="265" width="13" height="13" rx="2.6" fill="#1C66D6" stroke="#0B1B30" stroke-width="1.4"/>
 <text x="268" y="278" font-size="15" fill="#52657E">racha más larga</text>
-<g class="BN"><text x="840" y="128" font-size="40" font-weight="700" fill="#0B1B30">1,281</text><text x="974" y="128" font-size="17" fill="#52657E">contribuciones</text><text x="840" y="154" font-size="16" fill="#52657E">último año: 14 dic 2025 - 16 dic 2026</text></g>
+<g class="BN"><text x="840" y="128" font-size="40" font-weight="700" fill="#0B1B30">1,282</text><text x="974" y="128" font-size="17" fill="#52657E">contribuciones</text><text x="840" y="154" font-size="16" fill="#52657E">último año: 14 dic 2025 - 16 dic 2026</text></g>
 <g class="BO"><text x="840" y="214" font-size="28" font-weight="700" fill="#0B1B30">21 días</text><text x="971.6" y="214" font-size="17" fill="#52657E">racha actual</text><text x="840" y="240" font-size="16" fill="#52657E">26 nov - 16 dic 2026</text></g>
 <g class="BP"><text x="840" y="296" font-size="28" font-weight="700" fill="#1C66D6">21 días</text><text x="971.6" y="296" font-size="17" fill="#52657E">racha más larga</text><text x="840" y="322" font-size="16" fill="#52657E">26 nov - 16 dic 2026</text></g>
 </svg>

@@ -4,7 +4,7 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/chapter-perfil-dark.svg"><img src="profile/cards/chapter-perfil-light.svg" alt="Capítulo 01: perfil" width="100%"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" alt="José Miguel Durán Contreras: Desarrollo Full Stack. Construyendo software sólido, APIs escalables y productos digitales. Santo Domingo, República Dominicana." width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" alt="José Miguel Durán Contreras: Desarrollo Full Stack. Construyendo software sólido, APIs escalables y productos digitales. Santo Domingo, República Dominicana. Detrás del nombre, el calendario de contribuciones del último año." width="100%"></picture>
 </p>
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" alt="Sobre mí: Diseñando y construyendo arquitecturas web y APIs escalables (APIs REST, validación de datos y estructura clara desde el inicio), este mes; Profundizando en arquitectura de sistemas, rendimiento y buenas prácticas (Diseño modular, rendimiento y buenas prácticas aplicadas a proyectos), el mes pasado; Optimizando servicios, bases de datos y flujos de despliegue (Optimización de consultas, bases de datos y entornos de despliegue), hace 2 meses; Iniciando en el desarrollo de software (Primeros programas en Python y bases de lógica y programación), hace 4 años" width="100%"></picture>
@@ -19,11 +19,11 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/chapter-actividad-dark.svg"><img src="profile/cards/chapter-actividad-light.svg" alt="Capítulo 02: actividad" width="100%"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" alt="Estadísticas de GitHub (repositorios públicos): 14 commits, 0 pull requests, 0 issues, 1 estrella, 9 repositorios, 1 seguidor" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" alt="Estadísticas de GitHub (repositorios públicos): 15 commits, 0 pull requests, 0 issues, 1 estrella, 9 repositorios, 1 seguidor" width="49%"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" alt="Lenguajes: Python 37.4%, HTML 33.0%, CSS 21.5%, JavaScript 8.1%, Otros 0.1%" width="49%"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" alt="Contribuciones: 1,281 en el último año, racha actual de 21 días, racha más larga de 21 días" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" alt="Contribuciones: 1,282 en el último año, racha actual de 21 días, racha más larga de 21 días" width="100%"></picture>
 </p>
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/weekly-dark.svg"><img src="profile/cards/weekly-light.svg" alt="Ritmo semanal: día más activo jueves, 24.4 contribuciones por semana de promedio, 74% de lunes a viernes" width="100%"></picture>

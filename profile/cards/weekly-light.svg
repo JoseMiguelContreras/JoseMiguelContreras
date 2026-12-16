@@ -24,8 +24,8 @@ text{font-family:'JBM',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font
 .M{animation:drop 6s cubic-bezier(.3,.7,.35,1) 0.16s 1 both}
 .N{animation:numIn 6s cubic-bezier(.3,.7,.35,1) 0.26s 1 both}
 .O{animation:drop 6s cubic-bezier(.3,.7,.35,1) 0.2s 1 both}
-.P{animation:numIn 6s cubic-bezier(.3,.7,.35,1) 0.3s 1 both}
-.Q{animation:drop 6s cubic-bezier(.3,.7,.35,1) 0.24s 1 both}
+.P{animation:drop 6s cubic-bezier(.3,.7,.35,1) 0.24s 1 both}
+.Q{animation:numIn 6s cubic-bezier(.3,.7,.35,1) 0.34s 1 both}
 .R{animation:drop 6s cubic-bezier(.3,.7,.35,1) 0.28s 1 both}
 .S{animation:drop 6s cubic-bezier(.3,.7,.35,1) 0.32s 1 both}
 .T{animation:drop 6s cubic-bezier(.3,.7,.35,1) 0.34s 1 both}
@@ -73,11 +73,12 @@ text{font-family:'JBM',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font
 <rect x="314" y="280" width="22" height="11" rx="2" fill="#E2EBF6"/>
 <g class="M"><rect x="288" y="252" width="22" height="22" rx="3" fill="#BCD4F4"/><rect x="314" y="252" width="22" height="22" rx="3" fill="#BCD4F4"/></g>
 <g class="O"><rect x="288" y="226" width="22" height="22" rx="3" fill="#BCD4F4"/><rect x="314" y="226" width="22" height="22" rx="3" fill="#BCD4F4"/></g>
-<text x="312" y="212" font-size="20" font-weight="700" fill="#0B1B30" text-anchor="middle" class="P">113</text>
+<g class="P"><rect x="288" y="200" width="22" height="22" rx="3" fill="#7DAEEE"/><rect x="314" y="200" width="22" height="22" rx="3" fill="#7DAEEE"/></g>
+<text x="312" y="186" font-size="20" font-weight="700" fill="#0B1B30" text-anchor="middle" class="Q">114</text>
 <text x="312" y="320" font-size="18" fill="#52657E" text-anchor="middle">mié</text>
 <rect x="392" y="280" width="22" height="11" rx="2" fill="#E2EBF6"/>
 <rect x="418" y="280" width="22" height="11" rx="2" fill="#E2EBF6"/>
-<g class="Q"><rect x="392" y="252" width="22" height="22" rx="3" fill="#1C66D6"/><rect x="418" y="252" width="22" height="22" rx="3" fill="#1C66D6"/></g>
+<g class="P"><rect x="392" y="252" width="22" height="22" rx="3" fill="#1C66D6"/><rect x="418" y="252" width="22" height="22" rx="3" fill="#1C66D6"/></g>
 <g class="R"><rect x="392" y="226" width="22" height="22" rx="3" fill="#1C66D6"/><rect x="418" y="226" width="22" height="22" rx="3" fill="#1C66D6"/></g>
 <g class="S"><rect x="392" y="200" width="22" height="22" rx="3" fill="#1C66D6"/><rect x="418" y="200" width="22" height="22" rx="3" fill="#1C66D6"/></g>
 <g class="T"><rect x="392" y="174" width="22" height="22" rx="3" fill="#1C66D6"/><rect x="418" y="174" width="22" height="22" rx="3" fill="#1C66D6"/></g>
