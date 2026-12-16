@@ -19,14 +19,14 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/chapter-actividad-dark.svg?v=eb0a057"><img src="profile/cards/chapter-actividad-light.svg?v=940ae12" alt="Capítulo 02: actividad" width="100%"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=93b0d75"><img src="profile/cards/stats-light.svg?v=715c31a" alt="Estadísticas de GitHub (repositorios públicos): 18 commits, 0 pull requests, 0 issues, 1 estrella, 9 repositorios, 1 seguidor" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=ecafd4c"><img src="profile/cards/stats-light.svg?v=79a0471" alt="Estadísticas de GitHub (repositorios públicos): 19 commits, 0 pull requests, 0 issues, 1 estrella, 9 repositorios, 1 seguidor" width="49%"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=99d2d40"><img src="profile/cards/languages-light.svg?v=34ef673" alt="Lenguajes: Python 37.4%, HTML 33.0%, CSS 21.5%, JavaScript 8.1%, Otros 0.1%" width="49%"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=3b0324d"><img src="profile/cards/streak-light.svg?v=b56c1d3" alt="Contribuciones: 1,285 en el último año, racha actual de 21 días, racha más larga de 21 días" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=b5f6afb"><img src="profile/cards/streak-light.svg?v=de6db65" alt="Contribuciones: 1,286 en el último año, racha actual de 21 días, racha más larga de 21 días" width="100%"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/weekly-dark.svg?v=c629e2d"><img src="profile/cards/weekly-light.svg?v=d21ddf3" alt="Ritmo semanal: día más activo jueves, 24.4 contribuciones por semana de promedio, 74% de lunes a viernes" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/weekly-dark.svg?v=48f7524"><img src="profile/cards/weekly-light.svg?v=d590d80" alt="Ritmo semanal: día más activo jueves, 24.5 contribuciones por semana de promedio, 74% de lunes a viernes" width="100%"></picture>
 </p>
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/chapter-proyectos-dark.svg?v=f1b4f50"><img src="profile/cards/chapter-proyectos-light.svg?v=b54a92a" alt="Capítulo 03: proyectos" width="100%"></picture>
@@ -35,7 +35,7 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg?v=d1b951f"><img src="profile/cards/projects-light.svg?v=edad4f9" alt="Proyectos" width="100%"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg?v=cfb990b"><img src="profile/cards/project-1-light.svg?v=cd64a1f" alt="Condúcete App: App de educación vial para República Dominicana que ayuda a preparar el examen de licencia y a mejorar los conocimientos de tránsito: simulador de manejo tipo videojuego, quizzes interactivos de leyes y señales, mapa inteligente con zonas de riesgo e inundaciones y comercios aliados con descuentos, puntos canjeables por beneficios y recordatorios de licencia, seguro y marbete." width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg?v=b78da26"><img src="profile/cards/project-1-light.svg?v=9c712fb" alt="Condúcete App: App de educación vial para República Dominicana que ayuda a preparar el examen de licencia y a mejorar los conocimientos de tránsito: simulador de manejo tipo videojuego, quizzes interactivos de leyes y señales, mapa inteligente con zonas de riesgo e inundaciones y comercios aliados con descuentos, puntos canjeables por beneficios y recordatorios de licencia, seguro y marbete." width="49%"></picture>
 </p>
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/chapter-contacto-dark.svg?v=4372467"><img src="profile/cards/chapter-contacto-light.svg?v=099816c" alt="Capítulo 04: contacto" width="100%"></picture>
