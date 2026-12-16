@@ -105,7 +105,22 @@ function header(t) {
   ]);
   // resting opacity of the dimmed squares lives on their own animation classes (see below)
   const litKf = c.pop('lit', 12, { from: 'opacity:0;transform:scale(.5)', over: 'opacity:1;transform:scale(1.25)' });
-  const rand = rng(`header:${cfg.username}`);
+  // background: the real contribution calendar of the last year (weeks left to right, days top to
+  // bottom), scaled up to fill the grid behind the name. Only the levels GitHub already shows publicly.
+  const calWeeks = [];
+  if (data.calendar.length) {
+    const first = parseDay(data.calendar[0].date).getTime();
+    const firstSunday = first - parseDay(data.calendar[0].date).getUTCDay() * 86400000;
+    for (const d of data.calendar) {
+      const w = Math.floor((parseDay(d.date).getTime() - firstSunday) / (7 * 86400000));
+      (calWeeks[w] ||= [0, 0, 0, 0, 0, 0, 0])[parseDay(d.date).getUTCDay()] = d.level;
+    }
+  }
+  const calLevel = (q, r) => {
+    if (!calWeeks.length) return 0;
+    const week = calWeeks[Math.min(calWeeks.length - 1, Math.floor((q * calWeeks.length) / cols))] || [];
+    return week[Math.min(6, Math.floor((r * 7) / rows))] || 0;
+  };
   const base = [], over = [], clip = [];
   const dimCls = new Set();
   const s = cell - 2;
@@ -114,11 +129,11 @@ function header(t) {
     const rowBase = [], rowOver = [];
     for (let q = 0; q < cols; q++) {
       const x = gx + q * cell, y = gy + r * cell;
-      const roll = rand();
       const on = lit.has(`${q},${r}`);
       // a one-square clear margin around the letters keeps the name crisp
       const near = !on && [-1, 0, 1].some((dx) => [-1, 0, 1].some((dy) => lit.has(`${q + dx},${r + dy}`)));
-      const lv = near ? 0 : roll < 0.55 ? 0 : roll < 0.83 ? 1 : roll < 0.96 ? 2 : 3;
+      // busiest days use the 4th shade at most, so the dimmed background stays blue and never competes with the name
+      const lv = near ? 0 : Math.min(3, calLevel(q, r));
       const d = ripple(x, y);
       let cls = c.anim(pop, d);
       if (!on) {
@@ -801,7 +816,7 @@ const links = (cfg.links || []).slice(0, 4);
 
 const cards = [
   ...CHAPTERS.map((ch) => ({ file: `chapter-${ch.name}`, build: chapter(ch.name), alt: `Capítulo ${CHAPTER_NO[ch.name]}: ${ch.name}` })),
-  { file: 'header', build: header, alt: `${cfg.name}: ${cfg.role}.${cfg.tagline ? ` ${cfg.tagline}.` : ""} ${cfg.location}.` },
+  { file: 'header', build: header, alt: `${cfg.name}: ${cfg.role}.${cfg.tagline ? ` ${cfg.tagline}.` : ""} ${cfg.location}. Detrás del nombre, el calendario de contribuciones del último año${sampleNote}.` },
   { file: 'about', build: about, alt: `Sobre mí: ${(cfg.about || []).map((a) => `${a.message}${a.detail ? ` (${a.detail})` : ''}, ${relDate(a.date)}`).join('; ')}` },
   ...(cfg.workflow?.steps?.length
     ? [{ file: 'workflow', build: workflow, alt: `Cómo trabajo: ${cfg.workflow.steps.map((x) => (typeof x === 'string' ? x : x.name)).join(' → ')}. ${(cfg.workflow.principles || []).map((p) => `${p.key}: ${p.value}`).join('; ')}` }]
