@@ -857,6 +857,9 @@ const cards = [
 const outDir = join(root, 'profile', 'cards');
 await mkdir(outDir, { recursive: true });
 const written = new Set();
+// content version of every card: the README links to card.svg?v=<version>, so when a card changes its
+// URL changes too and browsers/GitHub's image cache fetch the new one instead of showing an old copy
+const versions = {};
 for (const card of cards) {
   for (const mode of ['light', 'dark']) {
     const theme = makeTheme(mode, cfg.theme[mode]);
@@ -864,6 +867,7 @@ for (const card of cards) {
     const name = `${card.file}-${mode}.svg`;
     await writeFile(join(outDir, name), svg);
     written.add(name);
+    versions[name] = shortHash(svg);
   }
 }
 // remove cards that no longer exist (e.g. fewer projects in the config)
@@ -879,8 +883,8 @@ function stackAlt() {
 
 const pic = (card, width) => {
   const img =
-    `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${card.file}-dark.svg">` +
-    `<img src="profile/cards/${card.file}-light.svg" alt="${esc(card.alt)}" width="${width}"></picture>`;
+    `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${card.file}-dark.svg?v=${versions[`${card.file}-dark.svg`]}">` +
+    `<img src="profile/cards/${card.file}-light.svg?v=${versions[`${card.file}-light.svg`]}" alt="${esc(card.alt)}" width="${width}"></picture>`;
   return card.href ? `<a href="${esc(card.href)}">${img}</a>` : img;
 };
 const byFile = Object.fromEntries(cards.map((c) => [c.file, c]));

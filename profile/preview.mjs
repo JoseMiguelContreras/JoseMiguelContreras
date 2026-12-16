@@ -13,7 +13,7 @@ const tidy = (html) => html.replace(/<a href=/g, '<a target="_blank" rel="noopen
 
 // forced light or dark: the <source> is dropped and every image points at that mode's file
 function panel(readme, mode) {
-  const html = tidy(readme.replace(/<source [^>]*>/g, '').replace(/-light\.svg"/g, `-${mode}.svg"`));
+  const html = tidy(readme.replace(/<source [^>]*>/g, '').replace(/-light\.svg(\?v=[0-9a-f]+)?"/g, `-${mode}.svg"`));
   return `<section class="${mode}"><h2>${mode === 'light' ? 'claro' : 'oscuro'}</h2><article>${html}</article></section>`;
 }
 

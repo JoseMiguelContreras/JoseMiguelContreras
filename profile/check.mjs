@@ -120,12 +120,12 @@ const readme = await readFile(join(root, 'README.md'), 'utf8');
 const imgs = [...readme.matchAll(/<img ([^>]*)>/g)].map((m) => m[1]);
 const readmeProblems = [];
 for (const attrs of imgs) {
-  const src = /src="([^"]+)"/.exec(attrs)?.[1];
+  const src = /src="([^"?]+)(?:\?[^"]*)?"/.exec(attrs)?.[1]; // the ?v=<version> cache-buster is not part of the path
   const alt = /alt="([^"]*)"/.exec(attrs)?.[1];
   if (!alt || !alt.trim()) readmeProblems.push(`missing alt for ${src}`);
   if (!src || !existsSync(join(root, src))) readmeProblems.push(`missing file ${src}`);
   const dark = src?.replace('-light.svg', '-dark.svg');
-  if (!readme.includes(`srcset="${dark}"`) || !existsSync(join(root, dark))) readmeProblems.push(`no dark version for ${src}`);
+  if (!readme.includes(`srcset="${dark}`) || !existsSync(join(root, dark))) readmeProblems.push(`no dark version for ${src}`);
 }
 console.log(`${readmeProblems.length ? 'FAIL' : 'ok  '} README.md: ${imgs.length} images${readmeProblems.length ? '\n     - ' + readmeProblems.join('\n     - ') : ''}`);
 if (readmeProblems.length) failed++;
