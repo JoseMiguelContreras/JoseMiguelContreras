@@ -19,11 +19,11 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/chapter-actividad-dark.svg"><img src="profile/cards/chapter-actividad-light.svg" alt="Capítulo 02: actividad" width="100%"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" alt="Estadísticas de GitHub: 12 commits, 0 pull requests, 0 issues, 1 estrellas, 9 repositorios" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" alt="Estadísticas de GitHub: 13 commits, 0 pull requests, 0 issues, 1 estrellas, 9 repositorios" width="49%"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" alt="Lenguajes: Python 97.3%, JavaScript 1.6%, PowerShell 0.4%, Otros 0.8%" width="49%"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" alt="Contribuciones: 1279 en el último año, racha actual de 20 días, racha más larga de 20 días" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" alt="Contribuciones: 1280 en el último año, racha actual de 21 días, racha más larga de 21 días" width="100%"></picture>
 </p>
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/weekly-dark.svg"><img src="profile/cards/weekly-light.svg" alt="Ritmo semanal: día más activo jueves, 24.3 contribuciones por semana de promedio, 74% de lunes a viernes" width="100%"></picture>
