@@ -29,7 +29,16 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/weekly-dark.svg"><img src="profile/cards/weekly-light.svg" alt="Ritmo semanal: día más activo jueves, 24.4 contribuciones por semana de promedio, 74% de lunes a viernes" width="100%"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/chapter-contacto-dark.svg"><img src="profile/cards/chapter-contacto-light.svg" alt="Capítulo 03: contacto" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/chapter-proyectos-dark.svg"><img src="profile/cards/chapter-proyectos-light.svg" alt="Capítulo 03: proyectos" width="100%"></picture>
+</p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><img src="profile/cards/projects-light.svg" alt="Proyectos" width="100%"></picture>
+</p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg"><img src="profile/cards/project-1-light.svg" alt="Condúcete App: App móvil multiplataforma de educación vial para República Dominicana, con simulacros y mapas." width="49%"></picture>
+</p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/chapter-contacto-dark.svg"><img src="profile/cards/chapter-contacto-light.svg" alt="Capítulo 04: contacto" width="100%"></picture>
 </p>
 <p align="center">
   <a href="https://instagram.com/jose_miguel_d.c"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><img src="profile/cards/link-1-light.svg" alt="Instagram" width="23%"></picture></a>
@@ -66,6 +75,10 @@
 <li>backend: Node.js, FastAPI, Flask</li>
 <li>datos: PostgreSQL, MySQL</li>
 <li>devops y cloud: Docker, AWS, Linux</li>
+</ul>
+<p><strong>Proyectos</strong></p>
+<ul>
+<li>Condúcete App: App móvil multiplataforma de educación vial para República Dominicana, con simulacros y mapas.</li>
 </ul>
 <p><strong>Contacto</strong><br><a href="https://instagram.com/jose_miguel_d.c">Instagram</a> · <a href="https://github.com/JoseMiguelContreras">GitHub</a> · <a href="https://www.linkedin.com/in/desarrollo-software-backend">LinkedIn</a> · <a href="mailto:josemigueldurancontreras@outlook.com">Correo</a></p>
 

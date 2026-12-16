@@ -702,7 +702,7 @@ function projectsHeading(t) {
   const pop = c.pop('sq', 0);
   c.add(c.text('Proyectos', 40, 104, { size: 34, weight: 700, cls: c.anim(c.pop('fadeIn', 4, { from: 'opacity:0', over: 'opacity:1', rest: 'opacity:1' }), 0) }));
   const n = projects.length;
-  c.add(c.text(`${n} ${n === 1 ? 'repositorio' : 'repositorios'}`, W - 40, 104, { size: 18, fill: t.muted, anchor: 'end' }));
+  c.add(c.text(`${n} ${n === 1 ? 'proyecto' : 'proyectos'}`, W - 40, 104, { size: 18, fill: t.muted, anchor: 'end' }));
   for (let i = 0; i < 24; i++) {
     const x = 260 + i * 22;
     c.add(`<rect x="${x}" y="88" width="16" height="16" rx="3" fill="${t.squares[1 + (i % 4)]}" class="${c.anim(pop, i * 0.05)}"/>`);

@@ -113,6 +113,14 @@
   "showPlaceholderProjects": false,
   "projects": [
     {
+      "name": "Condúcete App",
+      "url": null,
+      "description": "App móvil multiplataforma de educación vial para República Dominicana, con simulacros y mapas.",
+      "language": "Dart",
+      "tags": ["flutter", "flask", "postgresql"],
+      "placeholder": false
+    },
+    {
       "name": "proyecto-uno",
       "url": "https://example.com/project-one",
       "description": "Proyecto de ejemplo que se reemplazará por un repositorio real.",
