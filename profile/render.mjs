@@ -101,8 +101,7 @@ function header(t) {
     ['0%', 'opacity:0;transform:scale(.2)'],
     ['2.5%', 'opacity:1;transform:scale(1.14)'],
     ['5%,14%', 'opacity:1;transform:scale(1)'],
-    ['22%,86%', 'opacity:.4;transform:scale(1)'],
-    ['90%,100%', 'opacity:0;transform:scale(.2)'],
+    ['22%,100%', 'opacity:.4;transform:scale(1)'],
   ]);
   // resting opacity of the dimmed squares lives on their own animation classes (see below)
   const litKf = c.pop('lit', 12, { from: 'opacity:0;transform:scale(.5)', over: 'opacity:1;transform:scale(1.25)' });
@@ -158,8 +157,7 @@ function header(t) {
   // role and location
   const fade = c.frames('fadeUp', [
     ['0%,8%', 'opacity:0;transform:translateY(10px)'],
-    ['14%,86%', 'opacity:1;transform:translateY(0)'],
-    ['90%,100%', 'opacity:0;transform:translateY(10px)'],
+    ['14%,100%', 'opacity:1;transform:translateY(0)'],
   ]);
   // role on the first line; the tagline (or whatever follows " | " in the role) underneath
   const [role1, ...rest] = String(cfg.role).split(/\s+\|\s+/);
@@ -208,9 +206,7 @@ function about(t) {
   const drawFrac = 30;
   c.frames('branch', [
     ['0%', `opacity:1;stroke-dashoffset:${L}`],
-    [`${drawFrac}%,86%`, 'opacity:1;stroke-dashoffset:0'],
-    ['90%', 'opacity:0;stroke-dashoffset:0'],
-    ['100%', `opacity:0;stroke-dashoffset:${L}`],
+    [`${drawFrac}%,100%`, 'opacity:1;stroke-dashoffset:0'],
   ]);
   c.add(`<line x1="${bx}" y1="${y1}" x2="${bx}" y2="${y2}" stroke="${t.squares[2]}" stroke-width="4" stroke-dasharray="${L}" class="${c.anim('branch', 0)}"/>`);
   // conventional-commit style type: a small pill with a square in its own shade
@@ -318,8 +314,7 @@ function workflow(t) {
   const keyW = Math.max(0, ...principles.map((p) => [...String(p.key)].length)) + 3;
   const fade = c.frames('lineIn', [
     ['0%,40%', 'opacity:0;transform:translateX(-10px)'],
-    ['46%,86%', 'opacity:1;transform:translateX(0)'],
-    ['90%,100%', 'opacity:0;transform:translateX(-10px)'],
+    ['46%,100%', 'opacity:1;transform:translateX(0)'],
   ]);
   principles.forEach((p, k) => {
     const y = py + k * 34;

@@ -3,44 +3,44 @@
 <style>@font-face{font-family:'JBM';font-style:normal;font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAAASEABAAAAAACNwAAAQoAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiAbHhxaBmA/U1RBVEwAZBEICoYEhQILGgABNgIkAzAEIAWEJgcgDAcbKAdRVFEayX4c5GSu5ojG02RNE4UsqszuiuOz61s8VPuhb/d+khKxiupUIah6kqRrgSWrakIjECUA3P+f93ZfUubV+GIRVEgKKRWQnu7G3mkJoOBuZj1nzl79X+ZfeL57p3eNBZbNwyZQmHG0aQ6O/jtqLyqggAIJZIzhY4ukGeUBQIPuJgTzqq0FugBCaBMCAIOgkyFsG7QgJasIbDRQQQ9/Dh4xW7ZFHOwGB8TqgkwZ6mfJnxEbW3oaOsFmfVMTww64VYr65CbXE9e1kLtyPYBFsHdsADoSAJKOHMXwFxfOB3DSDMPl7/87lL8xZQR04vkuOS4PMIKlEDpI9EFgDGJHS+sgwsatYifqLvRhoQgZPQACCdGa18n1APkeJAr6IAX6sLAc6MEJiRlookZtBg1XNVrDZ+tDD5ysJ+qRergeEhyZEJXuWF10HwB0xUtirAH7tIYUshI2WyjPnYL8cYCnA+Vq7+Jg52tXLO2guV2M0dxnSvroRe3u4vVtSApRxtmtkvVdhCjpIcx+EqWdHYTmunzF1IWBnK9g9lvol0C8tVUsGWoSDZNwCcIWc8Gme+77OFUbIAl7AoO9rc4YGAVgoIhZLNrW4PLTd73PXvWtxFUbUUi8DTm7tQqFBOktlR5r8CTzEcw+xKj0xe4Grk67w1WksajIHjqG3PiXbbFYnpXfUdqwFqyLMesLc8Ztsscqa5sGG0uGxurcomLLU+XVHM8ZhRXNoUqbBUG2Ka1sZB0vCZG1iUouNtFOVE4ZukPoE8w6c5IO6TZMEZUNB8Ef24LGvrrjYkNfYVJulvDQn5w/M3Uw3ub3ULC/kWdHSBojMWkhIaWsxJZCVv9T4WZf4IM7/dCaW1aa7XS87/jZ6bObfZtOLHOiD47Oj51tzd5wpPn/k805M/fVYLRNbeEiRD6KjxBbuNS0Zpae0sEe0lH0IRuFMu/8kwMCGO/oHOSO/fj525xjYEZDuIdhU5Ac1dgRnpbcxIRXJwpJ05lpJ4/RfS7AuHPcxZEjL46Tb8txLNGqc6+8LwWLQU4rLubrEHJeE/DvQGGtY/u3DqW8hMe3Tp2Bx49ufP7VLjAryddCqwTBV7Tm+h7Ge9YBxCG65HqokDCCmiKfBY1QC5NwNPAIv9nFQR2c12qtLRWJznYpoumI617kKAzxEqUOrqNinmXUGKcOtRgkRdBqDIVQ0EU/1KqD66i7Ljr9Rj1QWKlHF1G3dINEndo0KNWkTYtWgzI0GcTrJ2rTbUC2Ht16mPF6dGpUokm/AW16dJOhBaGFCp1pkXGaLH9s86Nl4EXvqMflr58r6NFrTP9dsAwtxPfJFNVgUwUn9OXp57hdk4a5vkRDMW7Vo3+UQbfmuEG9BkQJFqxFW2/okHpBGt63WvAOtQbf0a9HcpSroYEQfDnqTjd7AQAAAA==) format('woff2')}
 text{font-family:'JBM',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-ligatures:none;font-feature-settings:'calt' 0,'liga' 0;white-space:pre}
 .A,.B,.C,.D,.E,.F,.G,.H,.I,.J,.K,.L,.M,.N,.O,.P,.Q,.R,.S,.T,.U,.V,.W,.X,.Y,.Z,.AA,.AB,.AC,.AD,.AE,.AF,.AG,.AH,.AI,.AJ{transform-box:fill-box;transform-origin:50% 50%}
-@keyframes fadeIn{0%,0%{opacity:0;transform:translateX(-12px)}2.5%{opacity:1;transform:translateX(2px)}5%,86%{opacity:1;transform:translateX(0)}90%,100%{opacity:0;transform:translateX(-12px)}}
-@keyframes sq{0%,2%{opacity:0;transform:scale(.2)}4.5%{opacity:1;transform:scale(1.14)}7%,86%{opacity:1;transform:scale(1)}90%,100%{opacity:0;transform:scale(.2)}}
-.A{animation:fadeIn 12s cubic-bezier(.3,.7,.35,1) 0s infinite both}
-.B{animation:sq 12s cubic-bezier(.3,.7,.35,1) 0s infinite both}
-.C{animation:sq 12s cubic-bezier(.3,.7,.35,1) 0.04s infinite both}
-.D{animation:sq 12s cubic-bezier(.3,.7,.35,1) 0.08s infinite both}
-.E{animation:sq 12s cubic-bezier(.3,.7,.35,1) 0.12s infinite both}
-.F{animation:sq 12s cubic-bezier(.3,.7,.35,1) 0.16s infinite both}
-.G{animation:sq 12s cubic-bezier(.3,.7,.35,1) 0.2s infinite both}
-.H{animation:sq 12s cubic-bezier(.3,.7,.35,1) 0.24s infinite both}
-.I{animation:sq 12s cubic-bezier(.3,.7,.35,1) 0.28s infinite both}
-.J{animation:sq 12s cubic-bezier(.3,.7,.35,1) 0.32s infinite both}
-.K{animation:sq 12s cubic-bezier(.3,.7,.35,1) 0.36s infinite both}
-.L{animation:sq 12s cubic-bezier(.3,.7,.35,1) 0.4s infinite both}
-.M{animation:sq 12s cubic-bezier(.3,.7,.35,1) 0.44s infinite both}
-.N{animation:sq 12s cubic-bezier(.3,.7,.35,1) 0.48s infinite both}
-.O{animation:sq 12s cubic-bezier(.3,.7,.35,1) 0.52s infinite both}
-.P{animation:sq 12s cubic-bezier(.3,.7,.35,1) 0.56s infinite both}
-.Q{animation:sq 12s cubic-bezier(.3,.7,.35,1) 0.6s infinite both}
-.R{animation:sq 12s cubic-bezier(.3,.7,.35,1) 0.64s infinite both}
-.S{animation:sq 12s cubic-bezier(.3,.7,.35,1) 0.68s infinite both}
-.T{animation:sq 12s cubic-bezier(.3,.7,.35,1) 0.72s infinite both}
-.U{animation:sq 12s cubic-bezier(.3,.7,.35,1) 0.76s infinite both}
-.V{animation:sq 12s cubic-bezier(.3,.7,.35,1) 0.8s infinite both}
-.W{animation:sq 12s cubic-bezier(.3,.7,.35,1) 0.84s infinite both}
-.X{animation:sq 12s cubic-bezier(.3,.7,.35,1) 0.88s infinite both}
-.Y{animation:sq 12s cubic-bezier(.3,.7,.35,1) 0.92s infinite both}
-.Z{animation:sq 12s cubic-bezier(.3,.7,.35,1) 0.96s infinite both}
-.AA{animation:sq 12s cubic-bezier(.3,.7,.35,1) 1s infinite both}
-.AB{animation:sq 12s cubic-bezier(.3,.7,.35,1) 1.04s infinite both}
-.AC{animation:sq 12s cubic-bezier(.3,.7,.35,1) 1.08s infinite both}
-.AD{animation:sq 12s cubic-bezier(.3,.7,.35,1) 1.12s infinite both}
-.AE{animation:sq 12s cubic-bezier(.3,.7,.35,1) 1.16s infinite both}
-.AF{animation:sq 12s cubic-bezier(.3,.7,.35,1) 1.2s infinite both}
-.AG{animation:sq 12s cubic-bezier(.3,.7,.35,1) 1.24s infinite both}
-.AH{animation:sq 12s cubic-bezier(.3,.7,.35,1) 1.28s infinite both}
-.AI{animation:sq 12s cubic-bezier(.3,.7,.35,1) 1.32s infinite both}
-.AJ{animation:sq 12s cubic-bezier(.3,.7,.35,1) 1.36s infinite both}
+@keyframes fadeIn{0%,0%{opacity:0;transform:translateX(-12px)}2.5%{opacity:1;transform:translateX(2px)}5%,100%{opacity:1;transform:translateX(0)}}
+@keyframes sq{0%,2%{opacity:0;transform:scale(.2)}4.5%{opacity:1;transform:scale(1.14)}7%,100%{opacity:1;transform:scale(1)}}
+.A{animation:fadeIn 6s cubic-bezier(.3,.7,.35,1) 0s 1 both}
+.B{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0s 1 both}
+.C{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.02s 1 both}
+.D{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.04s 1 both}
+.E{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.06s 1 both}
+.F{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.08s 1 both}
+.G{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.1s 1 both}
+.H{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.12s 1 both}
+.I{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.14s 1 both}
+.J{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.16s 1 both}
+.K{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.18s 1 both}
+.L{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.2s 1 both}
+.M{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.22s 1 both}
+.N{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.24s 1 both}
+.O{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.26s 1 both}
+.P{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.28s 1 both}
+.Q{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.3s 1 both}
+.R{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.32s 1 both}
+.S{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.34s 1 both}
+.T{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.36s 1 both}
+.U{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.38s 1 both}
+.V{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.4s 1 both}
+.W{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.42s 1 both}
+.X{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.44s 1 both}
+.Y{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.46s 1 both}
+.Z{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.48s 1 both}
+.AA{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.5s 1 both}
+.AB{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.52s 1 both}
+.AC{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.54s 1 both}
+.AD{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.56s 1 both}
+.AE{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.58s 1 both}
+.AF{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.6s 1 both}
+.AG{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.62s 1 both}
+.AH{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.64s 1 both}
+.AI{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.66s 1 both}
+.AJ{animation:sq 6s cubic-bezier(.3,.7,.35,1) 0.68s 1 both}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <g class="A"><text x="8" y="42" font-size="24" font-weight="700" fill="#2A7BEA">02</text><text x="59.2" y="42" font-size="24" font-weight="700" fill="#EEF4FC">actividad</text></g>
 <rect x="216.79999999999998" y="27" width="10" height="10" rx="2" fill="#6CB0FF" class="B"/>

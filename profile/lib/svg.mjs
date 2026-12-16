@@ -145,6 +145,10 @@ const letters = (n) => {
   return out;
 };
 
+// Entrance timing: every card plays its build once (at this fraction of its old loop length) and
+// then stays still, so nothing moves while someone is reading. Reduced motion shows it finished.
+export const SPEED = 0.5;
+
 export class Card {
   constructor({ w, h, theme, cycle = 12, title = '', command = '', index = '', frame = true }) {
     Object.assign(this, { w, h, theme, cycle, title, index });
@@ -170,16 +174,15 @@ export class Card {
   }
 
   /**
-   * The standard "pop" for a square: hidden until a% of the cycle, pops in with
-   * a small overshoot, holds the finished state until c%, then clears.
+   * The standard entrance for a square: hidden until a% of the timeline, pops in with a
+   * small overshoot and settles in its finished state for good (it plays once, no loop).
    * `rest` must equal the element's resting (non-animated) style.
    */
-  pop(name, a, { c = 86, from = 'opacity:0;transform:scale(.2)', over = 'opacity:1;transform:scale(1.14)', rest = 'opacity:1;transform:scale(1)' } = {}) {
+  pop(name, a, { from = 'opacity:0;transform:scale(.2)', over = 'opacity:1;transform:scale(1.14)', rest = 'opacity:1;transform:scale(1)' } = {}) {
     return this.frames(name, [
       [`0%,${a}%`, from],
       [`${a + 2.5}%`, over],
-      [`${a + 5}%,${c}%`, rest],
-      [`${Math.min(99, c + 4)}%,100%`, from],
+      [`${a + 5}%,100%`, rest],
     ]);
   }
 
@@ -238,7 +241,7 @@ export class Card {
     t.filled.slice(1, 4).forEach((c, i) => {
       this.add(`<rect x="${x + i * 18}" y="${y - 13}" width="12" height="12" rx="2.5" fill="${c}" class="${this.anim(kf, i * 0.08)}"/>`);
     });
-    const fade = this.frames('titleText', [['0%', 'opacity:0'], ['4%,86%', 'opacity:1'], ['90%,100%', 'opacity:0']]);
+    const fade = this.frames('titleText', [['0%', 'opacity:0'], ['4%,100%', 'opacity:1']]);
     let cx = x + 68;
     // section number (chapter.card), e.g. "1.2", in the accent colour before the command
     if (this.index) {
@@ -246,10 +249,8 @@ export class Card {
       cx += textWidth(this.index, 17) + 16;
     }
     this.add(this.text(cmd, cx, y, { size: 19, fill: t.muted, cls: this.anim(fade, 0.2) }));
-    // blinking terminal cursor right after the command (stays visible with reduced motion)
-    const blink = this.frames('blink', [['0%,49%', 'opacity:1'], ['50%,100%', 'opacity:0']]);
-    this.css(`.cur{animation:${blink} 1.1s steps(1) infinite}`);
-    this.add(`<rect x="${round(cx + textWidth(cmd, 19) + 6)}" y="${y - 15}" width="10" height="19" rx="1.5" fill="${t.lit}" class="cur"/>`);
+    // terminal cursor right after the command: it fades in with the title and then stays still (no blinking)
+    this.add(`<rect x="${round(cx + textWidth(cmd, 19) + 6)}" y="${y - 15}" width="10" height="19" rx="1.5" fill="${t.lit}" class="${this.anim(fade, 0.3)}"/>`);
   }
 
   /** Small "Sample data" pill in the top-right corner. */
@@ -273,7 +274,7 @@ export class Card {
     }
     const kfCss = [...this.kfs].map(([name, stops]) => `@keyframes ${name}{${stops.map(([p, d]) => `${p}{${d}}`).join('')}}`);
     const animCss = [...this.anims.values()].map(
-      ({ id, name, d }) => `.${id}{animation:${name} ${this.cycle}s cubic-bezier(.3,.7,.35,1) ${d}s infinite both}`,
+      ({ id, name, d }) => `.${id}{animation:${name} ${round(this.cycle * SPEED)}s cubic-bezier(.3,.7,.35,1) ${round(d * SPEED)}s 1 both}`,
     );
     const ids = [...this.anims.values()].map(({ id }) => `.${id}`);
     const css = [

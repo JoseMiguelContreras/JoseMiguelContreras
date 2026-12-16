@@ -3,21 +3,21 @@
 <style>@font-face{font-family:'JBM';font-style:normal;font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAAANEABAAAAAABsAAAALpAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbHhwoBmA/U1RBVEwATBEICoJwglALDAABNgIkAwwEIAWEJgcgDAcbfgXILgbsxrUi3GII9ZZNKy4ccmuWsY6HYu317R6UgByzQ5IkyyqxP6pgSUWXWOhOZVkSu0zuyjY3bh1qHkXesMs8B3Fp61RV+r+ssbDZ7VctikpxXSH0SoDfFpVm/v/cUqNLvI+JZ5wdJ50HFZUF0m3RwEZw0d7wugCns9FEpxMcAGzQ3eRAXT1coC8ghVAKgd7G4phbH8tUYFUJDRDobTqZ+Yl390+18Ri2YcmyMvfOP0NFtooMwDa2Og6DKVYDJL349PD/tq4FcNM6bNHVTYqu0EyEuRs/yOn5GhMtCaGnxFDzmGr+HEXjORw/3R7ODRCGWlQIGQMBAglR5zPIvQD5AyQKDLUgMNSixUBvPaW0DgFhG6hernnRXGuuNpcFAEI0DAAV6I0aF4HrgBIQUoqJo9cH9x9+7Nc9ivaIPh1merff1NrItqMdT/q0kVNohPrq92dRYh+ImZPsmWY3qLs3SmPs7FLVR5/VLzCB3kPLc0GvjbTFcRHyhR3n+fpYnLQ4z8OPFsJsnpr95hlbQpofg842aQHNIpyy+sHfbnLKGouStVu7Zbnr1q7yDO62Nt5WDiI854nN9uA8+g9zem4kD9W/B1JJqBKYCP4ghD40dTb4thIm49T6bZnB2fQZw883gyfLNYlRW/HGtzIGY9LaAIBALiw7V83nO8v/91woPsGbV53gzeuXf7aGnwcWvgi1BMEP0nPvBN49aBrm8D8pci+0JMTEnJlD5ZKe7qmXHVdI9NFSiLIXnvlYQRjrD1JPz6Cw0CeUpruAymgxsjaViBL0NRxqPT2DAfrq/RsNtI7tkJG2sSSsbYjRVUdgUGhYCgELYbUxxiaykDFEKwQZ6qkhsCYYyJiAiY6JkXGjJuCYQF46Y24pIe4LJdz/+GoYcukG+5VCwMQQBQKVDkIMeeA9BSykj9CFCQRNYTSExd9KgYZhlyZc9PQoDIw21aHThYzo7Vj9F1OlBT6zJiYglB+F3SoPAAA=) format('woff2')}
 text{font-family:'JBM',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-ligatures:none;font-feature-settings:'calt' 0,'liga' 0;white-space:pre}
 .A,.B,.C,.D,.E,.F,.G,.H,.I,.J,.K,.L,.M{transform-box:fill-box;transform-origin:50% 50%}
-@keyframes sq{0%,0%{opacity:0;transform:scale(.2)}2.5%{opacity:1;transform:scale(1.14)}5%,86%{opacity:1;transform:scale(1)}90%,100%{opacity:0;transform:scale(.2)}}
-@keyframes ch{0%,2%{opacity:0}4.5%{opacity:1}7%,86%{opacity:1}90%,100%{opacity:0}}
-.A{animation:sq 10s cubic-bezier(.3,.7,.35,1) 0s infinite both}
-.B{animation:ch 10s cubic-bezier(.3,.7,.35,1) 0.12s infinite both}
-.C{animation:ch 10s cubic-bezier(.3,.7,.35,1) 0.16s infinite both}
-.D{animation:ch 10s cubic-bezier(.3,.7,.35,1) 0.24s infinite both}
-.E{animation:ch 10s cubic-bezier(.3,.7,.35,1) 0.28s infinite both}
-.F{animation:ch 10s cubic-bezier(.3,.7,.35,1) 0.36s infinite both}
-.G{animation:ch 10s cubic-bezier(.3,.7,.35,1) 0.4s infinite both}
-.H{animation:sq 10s cubic-bezier(.3,.7,.35,1) 0.92s infinite both}
-.I{animation:sq 10s cubic-bezier(.3,.7,.35,1) 0.96s infinite both}
-.J{animation:sq 10s cubic-bezier(.3,.7,.35,1) 1s infinite both}
-.K{animation:sq 10s cubic-bezier(.3,.7,.35,1) 0.8s infinite both}
-.L{animation:sq 10s cubic-bezier(.3,.7,.35,1) 0.72s infinite both}
-.M{animation:sq 10s cubic-bezier(.3,.7,.35,1) 0.6s infinite both}
+@keyframes sq{0%,0%{opacity:0;transform:scale(.2)}2.5%{opacity:1;transform:scale(1.14)}5%,100%{opacity:1;transform:scale(1)}}
+@keyframes ch{0%,2%{opacity:0}4.5%{opacity:1}7%,100%{opacity:1}}
+.A{animation:sq 5s cubic-bezier(.3,.7,.35,1) 0s 1 both}
+.B{animation:ch 5s cubic-bezier(.3,.7,.35,1) 0.06s 1 both}
+.C{animation:ch 5s cubic-bezier(.3,.7,.35,1) 0.08s 1 both}
+.D{animation:ch 5s cubic-bezier(.3,.7,.35,1) 0.12s 1 both}
+.E{animation:ch 5s cubic-bezier(.3,.7,.35,1) 0.14s 1 both}
+.F{animation:ch 5s cubic-bezier(.3,.7,.35,1) 0.18s 1 both}
+.G{animation:ch 5s cubic-bezier(.3,.7,.35,1) 0.2s 1 both}
+.H{animation:sq 5s cubic-bezier(.3,.7,.35,1) 0.46s 1 both}
+.I{animation:sq 5s cubic-bezier(.3,.7,.35,1) 0.48s 1 both}
+.J{animation:sq 5s cubic-bezier(.3,.7,.35,1) 0.5s 1 both}
+.K{animation:sq 5s cubic-bezier(.3,.7,.35,1) 0.4s 1 both}
+.L{animation:sq 5s cubic-bezier(.3,.7,.35,1) 0.36s 1 both}
+.M{animation:sq 5s cubic-bezier(.3,.7,.35,1) 0.3s 1 both}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <rect x="1" y="1" width="318" height="110" rx="14" fill="#0A111C" stroke="#1C2B40" stroke-width="2"/>
 <g class="A"><path transform="translate(30 36) scale(1.6666666666666667)" d="M3 6h18v12H3zM3 6l9 7 9-7" fill="none" stroke="#6CB0FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
