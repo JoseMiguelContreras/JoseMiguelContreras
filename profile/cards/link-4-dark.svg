@@ -20,7 +20,7 @@ text{font-family:'JBM',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font
 .M{animation:sq 5s cubic-bezier(.3,.7,.35,1) 0.3s 1 both}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <rect x="1" y="1" width="318" height="110" rx="14" fill="#0A111C" stroke="#1C2B40" stroke-width="2"/>
-<g class="A"><path transform="translate(30 36) scale(1.6666666666666667)" d="M3 6h18v12H3zM3 6l9 7 9-7" fill="none" stroke="#6CB0FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="A"><path transform="translate(30 36) scale(1.6666666666666667)" d="M3 4h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3.6 7.2v1.9l8.4 5.4 8.4-5.4V7.2L12 12.6z" fill="#0078D4" fill-rule="evenodd"/></g>
 <text x="88" y="66" font-size="26" font-weight="700" fill="#EEF4FC" class="B">C</text><text x="103.6" y="66" font-size="26" font-weight="700" fill="#EEF4FC" class="C">o</text><text x="119.2" y="66" font-size="26" font-weight="700" fill="#EEF4FC" class="D">r</text><text x="134.8" y="66" font-size="26" font-weight="700" fill="#EEF4FC" class="E">r</text><text x="150.4" y="66" font-size="26" font-weight="700" fill="#EEF4FC" class="F">e</text><text x="166" y="66" font-size="26" font-weight="700" fill="#EEF4FC" class="G">o</text>
 <rect x="276" y="42" width="5" height="5" rx="1" fill="#2A7BEA" class="H"/>
 <rect x="282" y="42" width="5" height="5" rx="1" fill="#2A7BEA" class="I"/>

@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Card, makeTheme, ramp, rng, shortHash, textWidth, truncate, wrap, fmtNum, fmtRange, fmtDay, monthName, parseDay, esc, MONO, relDate } from './lib/svg.mjs';
 import { lineCols, lineCells, LINE_ROWS } from './lib/pixelfont.mjs';
-import { resolveIcon, iconSvg } from './lib/icons.mjs';
+import { resolveIcon, iconSvg, readable } from './lib/icons.mjs';
 import { loadPhoto, GRID } from './lib/photo.mjs';
 import { loadData } from './lib/data.mjs';
 
@@ -342,51 +342,81 @@ function stackList() {
 
 function stack(t) {
   const list = stackList();
-  const W = FULL, per = 8, tile = 128, mx = 48;
-  const gap = (W - 2 * mx - per * tile) / (per - 1);
-  const rows = Math.max(1, Math.ceil(list.length / per));
+  const W = FULL;
   const grouped = list.some((x) => x.cat);
-  const labelH = grouped ? 36 : 0; // a label row above each row of tiles names the area of each group
-  const top = 84;
-  const H = Math.round(top + rows * (labelH + tile) + (rows - 1) * gap + 40);
-  const c = new Card({ w: W, h: H, theme: t, cycle: 12, command: 'ls ~/stack', index: SECTION.stack, title: `Tecnologías: ${list.map((x) => x.name).join(', ')}` });
-  const flip = c.pop('flip', 0, { from: 'opacity:0;transform:scaleX(0)', over: 'opacity:1;transform:scaleX(1.08)', rest: 'opacity:1;transform:scaleX(1)' });
-  const labelIn = c.pop('label', 3, { from: 'opacity:0;transform:translateX(-10px)', over: 'opacity:1;transform:translateX(2px)', rest: 'opacity:1;transform:translateX(0)' });
-  const tileX = (i) => mx + (i % per) * (tile + gap);
-  const rowY = (r) => top + r * (labelH + tile + gap);
-  if (grouped) {
-    for (let r = 0; r < rows; r++) {
-      const inRow = list.map((x, i) => ({ ...x, i })).filter((x) => Math.floor(x.i / per) === r);
-      // consecutive tiles of the same area form one labelled group
-      const groups = [];
-      for (const x of inRow) {
-        const g = groups[groups.length - 1];
-        if (g && g.cat === x.cat) g.last = x.i;
-        else groups.push({ cat: x.cat, first: x.i, last: x.i });
-      }
-      groups.forEach((g, k) => {
-        if (!g.cat) return;
-        const x0 = tileX(g.first), x1 = tileX(g.last) + tile, y = rowY(r);
-        c.add(
-          `<g class="${c.anim(labelIn, r * 0.4 + k * 0.12)}">` +
-            `<rect x="${x0}" y="${y + 6}" width="10" height="10" rx="2" fill="${t.lit}"/>` +
-            c.text(truncate(g.cat, 16, x1 - x0 - 24), x0 + 18, y + 16, { size: 16, weight: 700, fill: t.muted }) +
-            `<rect x="${x0}" y="${y + 25}" width="${round2(x1 - x0)}" height="3" rx="1.5" fill="${t.filled[0]}"/>` +
-            '</g>',
-        );
-      });
+  const tileOf = (x, tx, ty, tile, k) => {
+    const icon = resolveIcon(x.name, x.icon);
+    const color = readable(icon.hex || t.lit, t.empty); // official colour, nudged only if it would not read
+    const iconSize = Math.round(tile * 0.4);
+    return (
+      `<g class="${k}"><rect x="${round2(tx)}" y="${round2(ty)}" width="${tile}" height="${tile}" rx="10" fill="${t.empty}" stroke="${t.border}" stroke-width="1.5"/>` +
+      iconSvg(icon, round2(tx + (tile - iconSize) / 2), round2(ty + tile * 0.17), iconSize, color) +
+      c.text(truncate(x.name, 16, tile - 12), tx + tile / 2, ty + tile - 18, { size: 16, anchor: 'middle' }) +
+      '</g>'
+    );
+  };
+  let c;
+  const flipKf = () => c.pop('flip', 0, { from: 'opacity:0;transform:scaleX(0)', over: 'opacity:1;transform:scaleX(1.08)', rest: 'opacity:1;transform:scaleX(1)' });
+
+  if (!grouped) {
+    // plain list: 8 tiles per row, as before
+    const per = 8, tile = 128, mx = 48, gap = (W - 2 * mx - per * tile) / (per - 1);
+    const rows = Math.max(1, Math.ceil(list.length / per)), top = 88;
+    const H = Math.round(top + rows * tile + (rows - 1) * gap + 40);
+    c = new Card({ w: W, h: H, theme: t, cycle: 12, command: 'ls ~/stack', index: SECTION.stack, title: `Tecnologías: ${list.map((x) => x.name).join(', ')}` });
+    const flip = flipKf();
+    list.forEach((x, i) => c.add(tileOf(x, mx + (i % per) * (tile + gap), top + Math.floor(i / per) * (tile + gap), tile, c.anim(flip, i * 0.08))));
+    return c;
+  }
+
+  // grouped: each area is its own outlined block (label + count + tiles); blocks sit further apart
+  // than the tiles inside them, so it is clear where each area starts and ends
+  const groups = [];
+  for (const x of list) {
+    const g = groups[groups.length - 1];
+    if (g && g.cat === x.cat) g.items.push(x);
+    else groups.push({ cat: x.cat, items: [x] });
+  }
+  const per = 8, gIn = 14, gOut = 34, pad = 14, labelH = 42, rowGap = 26, maxW = W - 88;
+  const rows = [];
+  for (const g of groups) {
+    for (let k = 0; k < g.items.length; k += per) {
+      const part = { cat: g.cat, items: g.items.slice(k, k + per) };
+      const row = rows[rows.length - 1];
+      if (row && row.reduce((n, p) => n + p.items.length, 0) + part.items.length <= per) row.push(part);
+      else rows.push([part]);
     }
   }
-  list.forEach((x, i) => {
-    const tx = tileX(i), ty = rowY(Math.floor(i / per)) + labelH;
-    const icon = resolveIcon(x.name, x.icon);
-    const name = truncate(x.name, 17, tile - 14);
-    c.add(
-      `<g class="${c.anim(flip, i * 0.1)}"><rect x="${round2(tx)}" y="${round2(ty)}" width="${tile}" height="${tile}" rx="10" fill="${t.empty}" stroke="${t.border}" stroke-width="1.5"/>` +
-        iconSvg(icon, round2(tx + tile / 2 - 25), round2(ty + 22), 50, t.lit) +
-        c.text(name, tx + tile / 2, ty + tile - 20, { size: 17, anchor: 'middle' }) +
-        '</g>',
-    );
+  const fixed = (row) => row.reduce((n, p) => n + (p.items.length - 1) * gIn + 2 * pad, 0) + (row.length - 1) * gOut;
+  const tile = Math.min(124, ...rows.map((row) => Math.floor((maxW - fixed(row)) / row.reduce((n, p) => n + p.items.length, 0))));
+  const blockH = labelH + tile + pad;
+  const top = 84;
+  const H = Math.round(top + rows.length * blockH + (rows.length - 1) * rowGap + 38);
+  c = new Card({ w: W, h: H, theme: t, cycle: 12, command: 'ls ~/stack', index: SECTION.stack, title: `Tecnologías: ${list.map((x) => x.name).join(', ')}` });
+  const flip = flipKf();
+  const blockIn = c.pop('block', 0, { from: 'opacity:0;transform:translateY(8px)', over: 'opacity:1;transform:translateY(-1px)', rest: 'opacity:1;transform:translateY(0)' });
+  let n = 0;
+  rows.forEach((row, r) => {
+    const rowW = row.reduce((w, p) => w + p.items.length * tile, 0) + fixed(row);
+    let x = (W - rowW) / 2;
+    const y = top + r * (blockH + rowGap);
+    row.forEach((p, k) => {
+      const bw = p.items.length * tile + (p.items.length - 1) * gIn + 2 * pad;
+      const delay = r * 0.3 + k * 0.12;
+      c.add(
+        `<g class="${c.anim(blockIn, delay)}">` +
+          `<rect x="${round2(x)}" y="${y}" width="${round2(bw)}" height="${blockH}" rx="14" fill="${t.card}" stroke="${t.border}" stroke-width="1.5"/>` +
+          `<rect x="${round2(x + pad)}" y="${y + 15}" width="10" height="10" rx="2" fill="${t.lit}"/>` +
+          c.text(truncate(p.cat || '', 16, bw - 2 * pad - 50), x + pad + 18, y + 25, { size: 16, weight: 700, fill: t.text }) +
+          c.text(String(p.items.length), x + bw - pad, y + 25, { size: 15, fill: t.muted, anchor: 'end' }) +
+          '</g>',
+      );
+      p.items.forEach((it, j) => {
+        c.add(tileOf(it, x + pad + j * (tile + gIn), y + labelH, tile, c.anim(flip, delay + 0.1 + j * 0.06)));
+        n++;
+      });
+      x += bw + gOut;
+    });
   });
   return c;
 }
@@ -689,8 +719,8 @@ function link(l) {
     const W = 320, H = 112;
     const c = new Card({ w: W, h: H, theme: t, cycle: 10, title: l.label });
     const pop = c.pop('sq', 0);
-    const icon = resolveIcon(l.icon || l.label, l.icon === undefined ? undefined : ['linkedin', 'email'].includes(l.icon) ? null : l.icon);
-    c.add(iconSvg(icon, 30, 36, 40, t.lit, c.anim(pop, 0)));
+    const icon = resolveIcon(l.icon || l.label, l.icon);
+    c.add(iconSvg(icon, 30, 36, 40, readable(icon.hex || t.lit, t.card), c.anim(pop, 0)));
     c.add(c.typed(truncate(l.label, 26, 175), 88, 66, { size: 26, weight: 700, kf: c.pop('ch', 2, { from: 'opacity:0', over: 'opacity:1', rest: 'opacity:1' }), start: 0.1, step: 0.06 }));
     const arrow = ['..###', '...##', '..#.#', '.#...', '#....'];
     arrow.forEach((row, r) => [...row].forEach((ch, q) => ch === '#' && c.add(`<rect x="${264 + q * 6}" y="${42 + r * 6}" width="5" height="5" rx="1" fill="${t.accent}" class="${c.anim(pop, 0.6 + (4 - r + q) * 0.05)}"/>`)));
