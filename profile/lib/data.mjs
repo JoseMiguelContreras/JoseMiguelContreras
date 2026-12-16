@@ -36,6 +36,7 @@ function normalise(raw, isSample) {
     followers: raw.followers,
     totals: raw.totals,
     languages: raw.languages || [],
+    repoLanguages: raw.repoLanguages || null,
     calendar,
     yearTotal: raw.calendar.total,
     streaks: streaks(days, today),

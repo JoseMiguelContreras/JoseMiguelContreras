@@ -117,6 +117,9 @@ const out = {
     repos: user.repositories.totalCount,
   },
   languages: [...languages.values()].sort((a, b) => b.size - a.size),
+  // per repository, so the card can weigh every repo the same (a committed venv or vendored
+  // library in one repo would otherwise drown out everything else)
+  repoLanguages: repos.map((r) => ({ repo: r.name, languages: r.languages.edges.map((e) => ({ name: e.node.name, color: e.node.color, size: e.size })) })),
   calendar: {
     total: cal.totalContributions,
     days: cal.weeks.flatMap((w) => w.contributionDays.map((d) => ({ date: d.date, count: d.contributionCount, level: d.contributionLevel }))),

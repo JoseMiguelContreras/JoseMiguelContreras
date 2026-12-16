@@ -452,7 +452,8 @@ function stats(t) {
   const W = HALF, H = 420;
   const c = new Card({ w: W, h: H, theme: t, cycle: 12, command: 'git shortlog -sn', index: SECTION.stats, title: 'Estadísticas de GitHub' });
   c.sampleLabel(data.sample);
-  c.add(c.text(`${fmtNum(data.followers)} ${data.followers === 1 ? 'seguidor' : 'seguidores'}`, 40, 90, { size: 17, fill: t.muted }));
+  // commits come from public repositories only; say so, so they are not read as all activity
+  c.add(c.text(`${fmtNum(data.followers)} ${data.followers === 1 ? 'seguidor' : 'seguidores'} · repos públicos`, 40, 90, { size: 17, fill: t.muted }));
   const tt = data.totals;
   const metrics = [['commits', tt.commits], ['PRs', tt.pullRequests], ['issues', tt.issues], ['estrellas', tt.stars], ['repos', tt.repos]];
   const maxV = Math.max(0, ...metrics.map(([, v]) => v));
@@ -481,9 +482,30 @@ function stats(t) {
 // ---------------------------------------------------------------------------
 // 5. Languages (half width): 10x10 grid, 1% per square
 // ---------------------------------------------------------------------------
+// "perRepo" (default): every public repository counts the same, split by its own language bytes, and
+// the profile repository itself is left out; "bytes": GitHub's raw byte totals across all repositories.
+const languageMode = () => (cfg.languages?.mode === 'bytes' || !data.repoLanguages?.length ? 'bytes' : 'perRepo');
+
 function languageEntries() {
-  const langs = [...data.languages].filter((l) => l.size > 0).sort((a, b) => b.size - a.size);
-  let entries = langs.length > 4 ? [...langs.slice(0, 3), { name: 'Otros', size: langs.slice(3).reduce((s, l) => s + l.size, 0) }] : langs;
+  let langs;
+  if (languageMode() === 'perRepo') {
+    const skip = new Set([String(cfg.username).toLowerCase(), ...(cfg.languages?.excludeRepos || []).map((r) => String(r).toLowerCase())]);
+    const share = new Map();
+    for (const r of data.repoLanguages) {
+      if (skip.has(String(r.repo).toLowerCase())) continue;
+      const total = r.languages.reduce((s, l) => s + l.size, 0);
+      if (!total) continue;
+      for (const l of r.languages) {
+        const e = share.get(l.name) || { name: l.name, color: l.color, size: 0 };
+        e.size += l.size / total;
+        share.set(l.name, e);
+      }
+    }
+    langs = [...share.values()];
+  } else langs = [...data.languages];
+  langs = langs.filter((l) => l.size > 0).sort((a, b) => b.size - a.size);
+  // up to 5 legend rows: four named languages and "Otros" for the rest
+  let entries = langs.length > 5 ? [...langs.slice(0, 4), { name: 'Otros', size: langs.slice(4).reduce((s, l) => s + l.size, 0) }] : langs;
   const total = entries.reduce((s, l) => s + l.size, 0);
   if (!total) return [];
   entries = entries.map((l) => ({ ...l, exact: (l.size / total) * 100 }));
@@ -502,7 +524,7 @@ function languages(t) {
   const cell = 25, x0 = 40, y0 = 104;
   const pop = c.pop('sq', 0);
   const fill = c.pop('fill', 8);
-  const colors = [3, 2, 1, 0].map((k) => t.filled[k]);
+  const colors = [...[3, 2, 1, 0].map((k) => t.filled[k]), t.muted];
   const owner = [];
   entries.forEach((l, k) => { for (let i = 0; i < l.cells; i++) owner.push(k); });
   for (let i = 0; i < 100; i++) {
@@ -514,7 +536,7 @@ function languages(t) {
   const fade = c.pop('legend', 6, { from: 'opacity:0;transform:translateX(-10px)', over: 'opacity:1;transform:translateX(2px)', rest: 'opacity:1;transform:translateX(0)' });
   if (!entries.length) c.add(c.text('Aún no hay datos de lenguajes', lx, 140, { size: 18, fill: t.muted }));
   entries.forEach((l, k) => {
-    const y = 128 + k * 50;
+    const y = 124 + k * 44;
     c.add(
       `<g class="${c.anim(fade, k * 0.25)}"><rect x="${lx}" y="${y - 16}" width="20" height="20" rx="3" fill="${colors[k]}"/>` +
         c.text(truncate(l.name, 19, 150), lx + 32, y, { size: 19 }) +
@@ -522,7 +544,8 @@ function languages(t) {
         '</g>',
     );
   });
-  c.add(c.text('1 cuadro = 1%', lx, y0 + 10 * cell - 4, { size: 15, fill: t.muted }));
+  c.add(c.text('1 cuadro = 1%', lx, y0 + 10 * cell + 10, { size: 15, fill: t.muted }));
+  c.add(c.text(languageMode() === 'perRepo' ? 'cada repositorio cuenta igual' : 'por tamaño de código', lx, y0 + 10 * cell + 32, { size: 15, fill: t.muted }));
   return c;
 }
 
@@ -757,6 +780,7 @@ function footer(t) {
 // Write the cards and README.md
 // ---------------------------------------------------------------------------
 const sampleNote = data.sample ? ' (datos de ejemplo)' : '';
+const plural = (n, one, many) => `${fmtNum(n)} ${n === 1 ? one : many}`;
 const langs = languageEntries();
 const { current, longest } = data.streaks;
 // projects still marked as placeholders stay out of the README unless showPlaceholderProjects is true;
@@ -785,12 +809,12 @@ const cards = [
   { file: 'stack', build: stack, alt: stackAlt() },
   {
     file: 'stats', build: stats,
-    alt: `Estadísticas de GitHub${sampleNote}: ${data.totals.commits} commits, ${data.totals.pullRequests} pull requests, ${data.totals.issues} issues, ${data.totals.stars} estrellas, ${data.totals.repos} repositorios`,
+    alt: `Estadísticas de GitHub${sampleNote} (repositorios públicos): ${plural(data.totals.commits, 'commit', 'commits')}, ${plural(data.totals.pullRequests, 'pull request', 'pull requests')}, ${plural(data.totals.issues, 'issue', 'issues')}, ${plural(data.totals.stars, 'estrella', 'estrellas')}, ${plural(data.totals.repos, 'repositorio', 'repositorios')}, ${plural(data.followers, 'seguidor', 'seguidores')}`,
   },
   { file: 'languages', build: languages, alt: `Lenguajes${sampleNote}: ${langs.map((l) => `${l.name} ${l.exact.toFixed(1)}%`).join(', ') || 'sin datos todavía'}` },
   {
     file: 'streak', build: streak,
-    alt: `Contribuciones${sampleNote}: ${data.yearTotal} en el último año, racha actual de ${current.length} días, racha más larga de ${longest.length} días`,
+    alt: `Contribuciones${sampleNote}: ${fmtNum(data.yearTotal)} en el último año, racha actual de ${plural(current.length, 'día', 'días')}, racha más larga de ${plural(longest.length, 'día', 'días')}`,
   },
   ...(cfg.weekly !== false
     ? [{ file: 'weekly', build: weekly, alt: (() => { const w = weeklyStats(); return `Ritmo semanal${sampleNote}: día más activo ${w.best >= 0 ? WEEKDAYS[w.best] : 'sin datos'}, ${(Math.round(w.perWeek * 10) / 10).toLocaleString('es-DO')} contribuciones por semana de promedio, ${w.weekdaysShare}% de lunes a viernes`; })() }]
