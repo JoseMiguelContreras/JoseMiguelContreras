@@ -19,14 +19,14 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/chapter-actividad-dark.svg"><img src="profile/cards/chapter-actividad-light.svg" alt="Capítulo 02: actividad" width="100%"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" alt="Estadísticas de GitHub (datos de ejemplo): 943 commits, 23 pull requests, 9 issues, 7 estrellas, 9 repositorios" width="49%"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" alt="Lenguajes (datos de ejemplo): Python 43.2%, JavaScript 25.2%, Java 17.8%, TypeScript 13.8%" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" alt="Estadísticas de GitHub: 11 commits, 0 pull requests, 0 issues, 1 estrellas, 9 repositorios" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" alt="Lenguajes: Python 97.3%, JavaScript 1.6%, PowerShell 0.4%, Otros 0.8%" width="49%"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" alt="Contribuciones (datos de ejemplo): 1179 en el último año, racha actual de 0 días, racha más larga de 36 días" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" alt="Contribuciones: 1278 en el último año, racha actual de 20 días, racha más larga de 20 días" width="100%"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/weekly-dark.svg"><img src="profile/cards/weekly-light.svg" alt="Ritmo semanal (datos de ejemplo): día más activo miércoles, 22.4 contribuciones por semana de promedio, 78% de lunes a viernes" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/weekly-dark.svg"><img src="profile/cards/weekly-light.svg" alt="Ritmo semanal: día más activo jueves, 24.3 contribuciones por semana de promedio, 74% de lunes a viernes" width="100%"></picture>
 </p>
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/chapter-contacto-dark.svg"><img src="profile/cards/chapter-contacto-light.svg" alt="Capítulo 03: contacto" width="100%"></picture>
