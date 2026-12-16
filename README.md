@@ -1,0 +1,72 @@
+<!-- Generado por profile/render.mjs a partir de profile/config.json: edita la configuración, no este archivo. -->
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/chapter-perfil-dark.svg"><img src="profile/cards/chapter-perfil-light.svg" alt="Capítulo 01: perfil" width="100%"></picture>
+</p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" alt="José Miguel Durán Contreras: Desarrollo Full Stack. Construyendo software sólido, APIs escalables y productos digitales. Santo Domingo, República Dominicana." width="100%"></picture>
+</p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" alt="Sobre mí: Diseñando y construyendo arquitecturas web y APIs escalables (APIs REST, validación de datos y estructura clara desde el inicio), este mes; Profundizando en arquitectura de sistemas, rendimiento y buenas prácticas (Diseño modular, rendimiento y buenas prácticas aplicadas a proyectos), el mes pasado; Optimizando servicios, bases de datos y flujos de despliegue (Optimización de consultas, bases de datos y entornos de despliegue), hace 2 meses; Iniciando en el desarrollo de software (Primeros programas en Python y bases de lógica y programación), hace 4 años" width="100%"></picture>
+</p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/workflow-dark.svg"><img src="profile/cards/workflow-light.svg" alt="Cómo trabajo: Diseño → API → Datos → Pruebas → Docker → Despliegue. seguridad: validación y control de acceso desde el diseño; código: claro, modular y fácil de mantener; entrega: contenedores y despliegues limpios y repetibles; pruebas: automatizadas antes de cada despliegue" width="100%"></picture>
+</p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img src="profile/cards/stack-light.svg" alt="Tecnologías. lenguajes: Python, TypeScript, JavaScript, C#. frontend: React, Next.js, HTML5, CSS3. backend: Node.js, FastAPI, Flask. datos: PostgreSQL, MySQL. devops y cloud: Docker, AWS, Linux" width="100%"></picture>
+</p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/chapter-actividad-dark.svg"><img src="profile/cards/chapter-actividad-light.svg" alt="Capítulo 02: actividad" width="100%"></picture>
+</p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" alt="Estadísticas de GitHub (datos de ejemplo): 943 commits, 23 pull requests, 9 issues, 7 estrellas, 9 repositorios" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" alt="Lenguajes (datos de ejemplo): Python 43.2%, JavaScript 25.2%, Java 17.8%, TypeScript 13.8%" width="49%"></picture>
+</p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" alt="Contribuciones (datos de ejemplo): 1179 en el último año, racha actual de 0 días, racha más larga de 36 días" width="100%"></picture>
+</p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/weekly-dark.svg"><img src="profile/cards/weekly-light.svg" alt="Ritmo semanal (datos de ejemplo): día más activo miércoles, 22.4 contribuciones por semana de promedio, 78% de lunes a viernes" width="100%"></picture>
+</p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/chapter-contacto-dark.svg"><img src="profile/cards/chapter-contacto-light.svg" alt="Capítulo 03: contacto" width="100%"></picture>
+</p>
+<p align="center">
+  <a href="https://instagram.com/jose_miguel_d.c"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><img src="profile/cards/link-1-light.svg" alt="Instagram" width="23%"></picture></a>
+  <a href="https://github.com/JoseMiguelContreras"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><img src="profile/cards/link-2-light.svg" alt="GitHub" width="23%"></picture></a>
+  <a href="https://www.linkedin.com/in/desarrollo-software-backend"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg"><img src="profile/cards/link-3-light.svg" alt="LinkedIn" width="23%"></picture></a>
+  <a href="mailto:josemigueldurancontreras@outlook.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg"><img src="profile/cards/link-4-light.svg" alt="Correo" width="23%"></picture></a>
+</p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img src="profile/cards/footer-light.svg" alt="git push origin main: Todo actualizado. Última actualización: 16 dic 2026" width="100%"></picture>
+</p>
+
+<details>
+<summary>Versión en texto</summary>
+
+<p><strong>José Miguel Durán Contreras</strong> · Desarrollo Full Stack<br>Construyendo software sólido, APIs escalables y productos digitales<br>Santo Domingo, República Dominicana</p>
+<p><strong>Sobre mí</strong></p>
+<ul>
+<li>Diseñando y construyendo arquitecturas web y APIs escalables (APIs REST, validación de datos y estructura clara desde el inicio), este mes</li>
+<li>Profundizando en arquitectura de sistemas, rendimiento y buenas prácticas (Diseño modular, rendimiento y buenas prácticas aplicadas a proyectos), el mes pasado</li>
+<li>Optimizando servicios, bases de datos y flujos de despliegue (Optimización de consultas, bases de datos y entornos de despliegue), hace 2 meses</li>
+<li>Iniciando en el desarrollo de software (Primeros programas en Python y bases de lógica y programación), hace 4 años</li>
+</ul>
+<p><strong>Cómo trabajo</strong><br>Diseño → API → Datos → Pruebas → Docker → Despliegue</p>
+<ul>
+<li>seguridad: validación y control de acceso desde el diseño</li>
+<li>código: claro, modular y fácil de mantener</li>
+<li>entrega: contenedores y despliegues limpios y repetibles</li>
+<li>pruebas: automatizadas antes de cada despliegue</li>
+</ul>
+<p><strong>Tecnologías</strong></p>
+<ul>
+<li>lenguajes: Python, TypeScript, JavaScript, C#</li>
+<li>frontend: React, Next.js, HTML5, CSS3</li>
+<li>backend: Node.js, FastAPI, Flask</li>
+<li>datos: PostgreSQL, MySQL</li>
+<li>devops y cloud: Docker, AWS, Linux</li>
+</ul>
+<p><strong>Contacto</strong><br><a href="https://instagram.com/jose_miguel_d.c">Instagram</a> · <a href="https://github.com/JoseMiguelContreras">GitHub</a> · <a href="https://www.linkedin.com/in/desarrollo-software-backend">LinkedIn</a> · <a href="mailto:josemigueldurancontreras@outlook.com">Correo</a></p>
+
+</details>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="112" viewBox="0 0 320 112" role="img">
+<title>LinkedIn</title>
+<style>@font-face{font-family:'JBM';font-style:normal;font-weight:700;src:url(data:font/woff2;base64,d09GMgABAAAAAAPUABAAAAAAB+gAAAN6AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiQbHhxaBmA/U1RBVEwAXBEICoQcgzkLGAABNgIkAywEIAWEJgcgDAcbVwbIrgrMs+9BiK3IGIPF3i9jozxqxsP3ef3/2ie5qe7k2f4iR+QYeqj5Fzy7+Pu19hDzxexUfP3kH3jVypAaQxJNiZLp/zL/wqVZmm4B+fkPCzBxTf5vf6BK+/PHNx5laoVVW5QNaOSjBIkC2U0faDp68AnOccPYBS/wYoFWgBDqQsAJ4vRSL8s6Fi1xhaBfDi2gg57EoNN67OQ8YmAUsWmDE4NBWggmDMbJpxUp6F88kkdAjSwkIW6Qp23poFa6MW0DVu6PPQQxDyTqbGP4iysWAHjIckzW2PweWWOM6gcdD375IWlI+gT99AihJqGTTgzSed5xNdSBE87OUx1thU66ZUKKdgCBBFGkg6RtIP0BEjJ00iXQSbdlQBs1SWE5lzIciWlBESnZ7Q+86HkPus/97i3YrwvRQltQgS5AibvxHLoBnQAIIUkthHRiU7QqurbpUZatu7SqosrKaK1MlaqhylvbfOMHEVd8WN30vhHVlqjyMsqRl7+35aZ3I654p7zxLS5/e/+NHwxw0sL7tCoPVTe92rN6772demTrvG4WT1WxvG374JZSpFXTZk+nMhuYTyfdeNj0H6luOuTygztOfWy+y2PBs1U/ueRYCYL/+oajG7mn/Uc1giavy/jaO7vynks+ufCE5deFa11zJM8mfJi4jMeLih4mbYWj+pLjxLKc/mE+sVtJi7mSM28xuKu4kB6oyMuRJReGpkyr8pREci2f+cuqMz8XPnlG3+dnzuT75JKbt17z4c3rT/W87Zpvt35n9ZALfGPZ5HGa/TkyiV+nBGIuxyqKweEVQ57v3/9lCH5bGqIXhbKDOtgDq0Aak3UwHulAmpJ3/8367Nis/2tZ9hN8+s4TwPGfvPXPs/RNO7NfhEICwd+Np20d+Nuv0MGuVWmbhASqiEXvAnwWu4FPBCp3qHlWIdglmYR33ygTeR0HfZWxoZdfNqk5yGamuGFzQ+TYBj1YmMIgG6qglS5soeYg21Yr5W/UziA2YNHyGHZIHgVXFFWGq6pBHMoQg6Y8HKPFjcVgHTNgUUoiyppacCwGRoBDgI8/MYZxDPMNXTslBwPlhh48//KjRqy6c82rVDACPC+BCVWA8gIHfMSniUUoK0Iwem1IDauJv9WeGgSpa1Hg4qrCITVtBRxFLBrXWJZ7xdK+LrZtLREAof3FaNn5LQA=) format('woff2')}
+text{font-family:'JBM',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-ligatures:none;font-feature-settings:'calt' 0,'liga' 0;white-space:pre}
+.A,.B,.C,.D,.E,.F,.G,.H,.I,.J,.K,.L,.M,.N,.O{transform-box:fill-box;transform-origin:50% 50%}
+@keyframes sq{0%,0%{opacity:0;transform:scale(.2)}2.5%{opacity:1;transform:scale(1.14)}5%,86%{opacity:1;transform:scale(1)}90%,100%{opacity:0;transform:scale(.2)}}
+@keyframes ch{0%,2%{opacity:0}4.5%{opacity:1}7%,86%{opacity:1}90%,100%{opacity:0}}
+.A{animation:sq 10s cubic-bezier(.3,.7,.35,1) 0s infinite both}
+.B{animation:ch 10s cubic-bezier(.3,.7,.35,1) 0.12s infinite both}
+.C{animation:ch 10s cubic-bezier(.3,.7,.35,1) 0.16s infinite both}
+.D{animation:ch 10s cubic-bezier(.3,.7,.35,1) 0.24s infinite both}
+.E{animation:ch 10s cubic-bezier(.3,.7,.35,1) 0.28s infinite both}
+.F{animation:ch 10s cubic-bezier(.3,.7,.35,1) 0.36s infinite both}
+.G{animation:ch 10s cubic-bezier(.3,.7,.35,1) 0.4s infinite both}
+.H{animation:ch 10s cubic-bezier(.3,.7,.35,1) 0.48s infinite both}
+.I{animation:ch 10s cubic-bezier(.3,.7,.35,1) 0.52s infinite both}
+.J{animation:sq 10s cubic-bezier(.3,.7,.35,1) 0.92s infinite both}
+.K{animation:sq 10s cubic-bezier(.3,.7,.35,1) 0.96s infinite both}
+.L{animation:sq 10s cubic-bezier(.3,.7,.35,1) 1s infinite both}
+.M{animation:sq 10s cubic-bezier(.3,.7,.35,1) 0.8s infinite both}
+.N{animation:sq 10s cubic-bezier(.3,.7,.35,1) 0.72s infinite both}
+.O{animation:sq 10s cubic-bezier(.3,.7,.35,1) 0.6s infinite both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect x="1" y="1" width="318" height="110" rx="14" fill="#F3F7FD" stroke="#D3DFEF" stroke-width="2"/>
+<g class="A"><path transform="translate(30 36) scale(1.6666666666666667)" d="M4 4h16v16H4zM8 10.5V16M8 7.6v.2M11.5 16v-5.5M11.5 13a2.5 2.5 0 0 1 5 0V16" fill="none" stroke="#1C66D6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="88" y="66" font-size="26" font-weight="700" fill="#0B1B30" class="B">L</text><text x="103.6" y="66" font-size="26" font-weight="700" fill="#0B1B30" class="C">i</text><text x="119.2" y="66" font-size="26" font-weight="700" fill="#0B1B30" class="D">n</text><text x="134.8" y="66" font-size="26" font-weight="700" fill="#0B1B30" class="E">k</text><text x="150.4" y="66" font-size="26" font-weight="700" fill="#0B1B30" class="F">e</text><text x="166" y="66" font-size="26" font-weight="700" fill="#0B1B30" class="G">d</text><text x="181.6" y="66" font-size="26" font-weight="700" fill="#0B1B30" class="H">I</text><text x="197.2" y="66" font-size="26" font-weight="700" fill="#0B1B30" class="I">n</text>
+<rect x="276" y="42" width="5" height="5" rx="1" fill="#1C66D6" class="J"/>
+<rect x="282" y="42" width="5" height="5" rx="1" fill="#1C66D6" class="K"/>
+<rect x="288" y="42" width="5" height="5" rx="1" fill="#1C66D6" class="L"/>
+<rect x="282" y="48" width="5" height="5" rx="1" fill="#1C66D6" class="J"/>
+<rect x="288" y="48" width="5" height="5" rx="1" fill="#1C66D6" class="K"/>
+<rect x="276" y="54" width="5" height="5" rx="1" fill="#1C66D6" class="M"/>
+<rect x="288" y="54" width="5" height="5" rx="1" fill="#1C66D6" class="J"/>
+<rect x="270" y="60" width="5" height="5" rx="1" fill="#1C66D6" class="N"/>
+<rect x="264" y="66" width="5" height="5" rx="1" fill="#1C66D6" class="O"/>
+</svg>

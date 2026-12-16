@@ -1,0 +1,181 @@
+{
+  "_notas": [
+    "Este es el único archivo que tienes que editar. Después de cambiarlo ejecuta: npm run render (o haz push y deja que el workflow lo haga).",
+    "name: el nombre se reparte solo en 1-3 líneas buscando los cuadros más grandes; nameLines (lista de líneas) fuerza un reparto concreto.",
+    "role es la línea en negrita del encabezado y tagline la frase que va debajo: una línea si cabe a 19 px o más; si no, dos líneas de 20 px.",
+    "about: entradas del git log, de la más nueva a la más antigua. type es la etiqueta (feat, learn, perf, fix, docs, init), message la línea principal, detail la segunda línea y date el mes (YYYY-MM) o el día (YYYY-MM-DD): se convierte sola en \"este mes\", \"hace 3 meses\", \"hace 4 años\"... cada vez que se renderiza.",
+    "workflow: tarjeta \"cat ~/workflow.md\". steps son hasta 6 pasos (el icono se elige por el nombre: diseño, api, datos, pruebas, docker/contenedor, despliegue; o fuerza uno con {\"name\": \"...\", \"icon\": \"design|api|data|test|container|deploy\"}). principles son hasta 4 líneas clave: valor.",
+    "weekly: true muestra la tarjeta \"Ritmo semanal\" (contribuciones por día de la semana del último año); false la quita.",
+    "photo: focus {x, y} son los píxeles de la foto en el centro del recorte; zoom (0.2-1) es la parte del lado corto que entra (cerca de 1 = medio cuerpo). detail es cuántos subpíxeles promedia cada cuadro (más = más suave). contrastAmount (0-1) mezcla el contraste local con la foto original; toneRows (0-1) toma los tonos de la parte de arriba (la cabeza); toneMix (0-1) mezcla ecualización y escala lineal; bodyFloor sube el tono mínimo del cuerpo para que el traje no sea un bloque. sharpen (0-1) da nitidez a ojos, cejas y boca.",
+    "projects: hasta 4. Los que tienen \"placeholder\": true no se publican (y sin ninguno real la sección entera desaparece); pon showPlaceholderProjects en true solo para verlos en la vista previa. Para un repositorio privado o de una organización usa como url tu perfil (https://github.com/JoseMiguelContreras) o null para una tarjeta sin enlace.",
+    "stack: hasta 16 herramientas agrupadas por área ({\"área\": [herramientas]}); cada área sale como un grupo con su etiqueta, en filas de 8. Un nombre simple busca el logo en simple-icons; usa {\"name\": \"...\", \"icon\": \"slug\"} para forzar un slug, o \"icon\": null para dibujar un icono de línea. También acepta una lista simple sin áreas.",
+    "theme: paleta azul en claro y oscuro; squares va de vacío a lleno. Para otro color, reconstruye las cinco tonalidades a partir de él."
+  ],
+  "username": "JoseMiguelContreras",
+  "name": "José Miguel Durán Contreras",
+  "nameLines": null,
+  "role": "Desarrollo Full Stack",
+  "tagline": "Construyendo software sólido, APIs escalables y productos digitales",
+  "location": "Santo Domingo, República Dominicana",
+  "photo": {
+    "path": "profile/avatar.jpg",
+    "zoom": 0.92,
+    "focus": {
+      "x": 432,
+      "y": 462
+    },
+    "detail": 6,
+    "contrast": true,
+    "contrastAmount": 0.15,
+    "contrastSlope": 2,
+    "contrastTiles": 8,
+    "toneRows": 0.42,
+    "toneMix": 0.3,
+    "sharpen": 0.3,
+    "bodyFloor": 1,
+    "dither": false,
+    "removeBackground": true,
+    "backgroundTolerance": 45
+  },
+  "about": [
+    {
+      "type": "feat",
+      "message": "Diseñando y construyendo arquitecturas web y APIs escalables",
+      "detail": "APIs REST, validación de datos y estructura clara desde el inicio",
+      "date": "2026-12"
+    },
+    {
+      "type": "learn",
+      "message": "Profundizando en arquitectura de sistemas, rendimiento y buenas prácticas",
+      "detail": "Diseño modular, rendimiento y buenas prácticas aplicadas a proyectos",
+      "date": "2026-11"
+    },
+    {
+      "type": "perf",
+      "message": "Optimizando servicios, bases de datos y flujos de despliegue",
+      "detail": "Optimización de consultas, bases de datos y entornos de despliegue",
+      "date": "2026-10"
+    },
+    {
+      "type": "init",
+      "message": "Iniciando en el desarrollo de software",
+      "detail": "Primeros programas en Python y bases de lógica y programación",
+      "date": "2022-12"
+    }
+  ],
+  "workflow": {
+    "steps": ["Diseño", "API", "Datos", "Pruebas", "Docker", "Despliegue"],
+    "principles": [
+      {
+        "key": "seguridad",
+        "value": "validación y control de acceso desde el diseño"
+      },
+      {
+        "key": "código",
+        "value": "claro, modular y fácil de mantener"
+      },
+      {
+        "key": "entrega",
+        "value": "contenedores y despliegues limpios y repetibles"
+      },
+      {
+        "key": "pruebas",
+        "value": "automatizadas antes de cada despliegue"
+      }
+    ]
+  },
+  "weekly": true,
+  "stack": {
+    "lenguajes": [
+      "Python",
+      "TypeScript",
+      "JavaScript",
+      "C#"
+    ],
+    "frontend": [
+      "React",
+      "Next.js",
+      "HTML5",
+      {
+        "name": "CSS3",
+        "icon": "css"
+      }
+    ],
+    "backend": ["Node.js", "FastAPI", "Flask"],
+    "datos": ["PostgreSQL", "MySQL"],
+    "devops y cloud": ["Docker", "AWS", "Linux"]
+  },
+  "showPlaceholderProjects": false,
+  "projects": [
+    {
+      "name": "proyecto-uno",
+      "url": "https://example.com/project-one",
+      "description": "Proyecto de ejemplo que se reemplazará por un repositorio real.",
+      "language": "Python",
+      "tags": ["api", "backend", "ejemplo"],
+      "placeholder": true
+    },
+    {
+      "name": "proyecto-dos",
+      "url": "https://example.com/project-two",
+      "description": "Proyecto de ejemplo que se reemplazará por un repositorio real.",
+      "language": "JavaScript",
+      "tags": ["web", "frontend", "ejemplo"],
+      "placeholder": true
+    },
+    {
+      "name": "proyecto-tres",
+      "url": "https://example.com/project-three",
+      "description": "Proyecto de ejemplo que se reemplazará por un repositorio real.",
+      "language": "Java",
+      "tags": ["servicios", "herramientas", "ejemplo"],
+      "placeholder": true
+    },
+    {
+      "name": "proyecto-cuatro",
+      "url": "https://example.com/project-four",
+      "description": "Proyecto de ejemplo que se reemplazará por un repositorio real.",
+      "language": "TypeScript",
+      "tags": ["app", "ui", "ejemplo"],
+      "placeholder": true
+    }
+  ],
+  "links": [
+    {
+      "label": "Instagram",
+      "url": "https://instagram.com/jose_miguel_d.c",
+      "icon": "instagram"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/JoseMiguelContreras",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/desarrollo-software-backend",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Correo",
+      "url": "mailto:josemigueldurancontreras@outlook.com",
+      "icon": "email"
+    }
+  ],
+  "theme": {
+    "light": {
+      "card": "#F3F7FD",
+      "border": "#D3DFEF",
+      "text": "#0B1B30",
+      "muted": "#52657E",
+      "squares": ["#E2EBF6", "#BCD4F4", "#7DAEEE", "#1C66D6", "#0B3A86"]
+    },
+    "dark": {
+      "card": "#0A111C",
+      "border": "#1C2B40",
+      "text": "#EEF4FC",
+      "muted": "#94A8C2",
+      "squares": ["#121E2F", "#0E2D5A", "#154C98", "#2A7BEA", "#6CB0FF"]
+    }
+  }
+}
