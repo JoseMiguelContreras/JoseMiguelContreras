@@ -116,7 +116,7 @@
       "name": "Condúcete App",
       "logo": "profile/logo-condecetejpg.jpg",
       "url": null,
-      "description": "Educación vial en RD: prepara el examen de licencia con simulador de manejo, quizzes de leyes y señales, mapa de riesgo y recordatorios.",
+      "description": "Aplicación de educación vial en República Dominicana enfocada en fortalecer la cultura de tránsito, acompañar el aprendizaje vial y aportar a la reducción de accidentes en el país.",
       "details": "App de educación vial para República Dominicana que ayuda a preparar el examen de licencia y a mejorar los conocimientos de tránsito: simulador de manejo tipo videojuego, quizzes interactivos de leyes y señales, mapa inteligente con zonas de riesgo e inundaciones y comercios aliados con descuentos, puntos canjeables por beneficios y recordatorios de licencia, seguro y marbete.",
       "language": "Dart",
       "tags": ["flutter", "flask", "postgresql"],

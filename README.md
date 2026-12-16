@@ -35,7 +35,7 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg?v=d1b951f"><img src="profile/cards/projects-light.svg?v=edad4f9" alt="Proyectos" width="100%"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg?v=21a44f2"><img src="profile/cards/project-1-light.svg?v=65dfe51" alt="Condúcete App: App de educación vial para República Dominicana que ayuda a preparar el examen de licencia y a mejorar los conocimientos de tránsito: simulador de manejo tipo videojuego, quizzes interactivos de leyes y señales, mapa inteligente con zonas de riesgo e inundaciones y comercios aliados con descuentos, puntos canjeables por beneficios y recordatorios de licencia, seguro y marbete." width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg?v=cfb990b"><img src="profile/cards/project-1-light.svg?v=cd64a1f" alt="Condúcete App: App de educación vial para República Dominicana que ayuda a preparar el examen de licencia y a mejorar los conocimientos de tránsito: simulador de manejo tipo videojuego, quizzes interactivos de leyes y señales, mapa inteligente con zonas de riesgo e inundaciones y comercios aliados con descuentos, puntos canjeables por beneficios y recordatorios de licencia, seguro y marbete." width="49%"></picture>
 </p>
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/chapter-contacto-dark.svg?v=4372467"><img src="profile/cards/chapter-contacto-light.svg?v=099816c" alt="Capítulo 04: contacto" width="100%"></picture>

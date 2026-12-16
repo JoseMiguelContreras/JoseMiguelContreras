@@ -718,8 +718,12 @@ function project(p, i) {
   return (t) => {
     const W = HALF;
     // description: two lines at 19px, or up to three at 18px when it needs the room
-    const two = wrap(p.description, 19, W - 80, 3);
-    const desc = two.length <= 2 ? { size: 19, lh: 28, lines: two } : { size: 18, lh: 26, lines: wrap(p.description, 18, W - 80, 3) };
+    // description: the biggest size at which the whole text fits (19px in 2 lines, else 18px in up to 4)
+    const fitsIn = (size, max) => {
+      const lines = wrap(p.description, size, W - 80, 99);
+      return lines.length <= max ? lines : null;
+    };
+    const desc = [[19, 28, 2], [18, 26, 4]].map(([size, lh, max]) => ({ size, lh, lines: fitsIn(size, max) })).find((d) => d.lines) || { size: 17, lh: 25, lines: wrap(p.description, 17, W - 80, 5) };
     const H = 240 + (desc.lines.length - 2) * desc.lh;
     const c = new Card({ w: W, h: H, theme: t, cycle: 12, title: `${p.name}: ${p.details || p.description}` });
     const pop = c.pop('sq', 0);
