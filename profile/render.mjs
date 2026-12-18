@@ -1,9 +1,9 @@
 // Draws every card in light and dark into profile/cards/ and writes README.md.
-// Everything is made of squares; each SVG animates with CSS keyframes only.
+// Almost everything is made of squares; each SVG animates with CSS keyframes only.
 import { mkdir, readFile, writeFile, readdir, unlink } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { Card, makeTheme, ramp, rng, shortHash, textWidth, truncate, wrap, fmtNum, fmtRange, fmtDay, monthName, parseDay, esc, MONO, relDate } from './lib/svg.mjs';
+import { Card, SPEED, makeTheme, ramp, rng, shortHash, textWidth, truncate, wrap, fmtNum, fmtRange, fmtDay, monthName, parseDay, esc, MONO, relDate } from './lib/svg.mjs';
 import { lineCols, lineCells, LINE_ROWS } from './lib/pixelfont.mjs';
 import { resolveIcon, iconSvg, readable } from './lib/icons.mjs';
 import { loadPhoto, GRID } from './lib/photo.mjs';
@@ -273,16 +273,10 @@ function about(t) {
 // ---------------------------------------------------------------------------
 // 2b. How I work: cat ~/workflow.md, a pipeline that lights up step by step
 // ---------------------------------------------------------------------------
-// 9x7 pixel icons, drawn with squares like everything else
+// 9x7 pixel icons, drawn with squares (stack areas)
 const STEP_ICONS = {
-  design: ['#########', '#.......#', '#########', '#..#....#', '#..#....#', '#..#....#', '#########'],
-  api: ['.##...##.', '.#.....#.', '.#.....#.', '#.......#', '.#.....#.', '.#.....#.', '.##...##.'],
   data: ['.#######.', '#.......#', '#########', '#.......#', '#########', '#.......#', '.#######.'],
   test: ['........#', '.......##', '#.....##.', '##...##..', '.##.##...', '..###....', '...#.....'],
-  container: ['.........', '#########', '#.#.#.#.#', '#.#.#.#.#', '#.#.#.#.#', '#########', '.........'],
-  deploy: ['....#....', '...###...', '..#####..', '.#######.', '...###...', '...###...', '...###...'],
-  lock: ['...###...', '..#...#..', '..#...#..', '.#######.', '.###.###.', '.###.###.', '.#######.'],
-  // stack areas
   code: ['#........', '.#.......', '..#......', '...#.....', '..#......', '.#.......', '#...#####'],
   browser: ['#########', '#.#.#...#', '#########', '#.......#', '#.......#', '#.......#', '#########'],
   server: ['#########', '#.#.....#', '#########', '.........', '#########', '#.#.....#', '#########'],
@@ -294,7 +288,7 @@ const STEP_KEYS = [
   [/prueba|test|qa/, 'test'], [/docker|contenedor|container|build/, 'container'], [/desplie|deploy|release|prod/, 'deploy'],
 ];
 const PRINCIPLE_KEYS = [
-  [/segur|secur|acceso|auth/, 'lock'], [/c[oó]dig|code|arquitect/, 'api'], [/entreg|deliver|desplie|deploy/, 'deploy'],
+  [/segur|secur|acceso|auth/, 'lock'], [/c[oó]dig|code|arquitect/, 'code'], [/entreg|deliver|desplie|deploy/, 'deploy'],
   [/prueba|test|calidad|qa/, 'test'], [/dato|data/, 'data'], [/dise|design/, 'design'],
 ];
 const AREA_KEYS = [
@@ -302,7 +296,32 @@ const AREA_KEYS = [
   [/dato|data|db|base/, 'data'], [/devops|cloud|nube|infra|deploy/, 'cloud'], [/test|prueba/, 'test'],
 ];
 const iconFor = (keys, name, forced) => STEP_ICONS[forced] || STEP_ICONS[(keys.find(([re]) => re.test(String(name).toLowerCase())) || [])[1]] || STEP_ICONS.step;
-const stepIcon = (s) => iconFor(STEP_KEYS, s.name, s.icon);
+
+// Workflow icons: clean 24x24 vector drawings, solid round strokes (no dots), coloured per theme
+const VECTOR_ICONS = {
+  // fountain-pen nib
+  design: 'M8 3h8l3.5 8L12 21 4.5 11z M12 21v-7.3 M13.7 12a1.7 1.7 0 1 1-3.4 0 1.7 1.7 0 0 1 3.4 0z',
+  // { }
+  api: 'M8 3.5H7a2 2 0 0 0-2 2V9a3 3 0 0 1-2 3 3 3 0 0 1 2 3v3.5a2 2 0 0 0 2 2h1 M16 3.5h1a2 2 0 0 1 2 2V9a3 3 0 0 0 2 3 3 3 0 0 0-2 3v3.5a2 2 0 0 1-2 2h-1',
+  // database cylinder
+  data: 'M4 6c0-1.66 3.58-3 8-3s8 1.34 8 3-3.58 3-8 3-8-1.34-8-3z M4 6v12c0 1.66 3.58 3 8 3s8-1.34 8-3V6 M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3',
+  // check in a circle
+  test: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M8 12.3l2.7 2.7 5.5-5.5',
+  // shipping container with ribs
+  container: 'M4 6.5h16a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 16V8A1.5 1.5 0 0 1 4 6.5z M6.5 9.5v5 M10.2 9.5v5 M13.8 9.5v5 M17.5 9.5v5',
+  // rocket
+  deploy: 'M12 2.5c3.2 2.3 4.8 5.8 4.6 10.5L14.5 17h-5l-2.1-4C7.2 8.3 8.8 4.8 12 2.5z M13.6 9.5a1.6 1.6 0 1 1-3.2 0 1.6 1.6 0 0 1 3.2 0z M7.6 12.5L5 15v3.5l3.6-2 M16.4 12.5L19 15v3.5l-3.6-2 M10.5 19.5L12 22l1.5-2.5',
+  // padlock
+  lock: 'M6.5 11h11a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-7A1.5 1.5 0 0 1 6.5 11z M8 11V7.5a4 4 0 0 1 8 0V11 M12 15v2.5',
+  // </>
+  code: 'M8 7l-5 5 5 5 M16 7l5 5-5 5 M13.5 5l-3 14',
+  step: 'M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
+};
+const vectorFor = (keys, name, forced) => VECTOR_ICONS[forced] || VECTOR_ICONS[(keys.find(([re]) => re.test(String(name).toLowerCase())) || [])[1]] || VECTOR_ICONS.step;
+const stepIcon = (s) => vectorFor(STEP_KEYS, s.name, s.icon);
+/** A VECTOR_ICONS drawing at (x, y), `size` px wide, stroked in `color`; `sw` is the stroke in icon units. */
+const vectorIcon = (d, x, y, size, color, sw = 1.7) =>
+  `<path transform="translate(${round2(x)} ${round2(y)}) scale(${round2(size / 24)})" d="${d}" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
 
 /**
  * A 9x7 pixel icon drawn with squares of size P. With `lit`, a dim copy sits underneath and the lit
@@ -332,52 +351,51 @@ function workflow(t) {
   const H = py + Math.max(0, principles.length - 1) * rowH + 50;
   const c = new Card({ w: W, h: H, theme: t, cycle: 14, command: 'cat ~/workflow.md', index: SECTION.workflow, title: 'Cómo trabajo' });
   // entrance, played once: the boxes rise in one after another, then each step lights up in turn
-  // (its icon in a diagonal sweep, its number and name, then the connector to the next step)
+  // (its icon, its number and name, then the connector to the next step drawing towards it)
   const rise = c.pop('rise', 0, { from: 'opacity:0;transform:translateY(14px)', over: 'opacity:1;transform:translateY(-2px)', rest: 'opacity:1;transform:translateY(0)' });
   const stepAt = (k) => 8 + k * 5.5;
-  const P = 8; // icon pixel size: 9x7 squares, 72x56 px
+  // after the entrance, a discreet continuous motion (stopped by prefers-reduced-motion):
+  // the icons float 2px up and down in a slow wave along the pipeline, and a soft highlight
+  // travels along each connector. Small amplitude, inside the boxes and lines, never over text.
+  const settled = c.cycle * SPEED * ((stepAt(n - 1) + 12) / 100);
+  const iconSize = 60;
+  const cy = by + boxH / 2;
   steps.forEach((st, k) => {
     const x = round2(mx + k * (boxW + gap));
-    const lit = c.pop(`step${k}`, stepAt(k), { from: 'opacity:0;transform:scale(.5)', over: 'opacity:1;transform:scale(1.12)' });
+    const lit = c.pop(`step${k}`, stepAt(k), { from: 'opacity:0;transform:scale(.6)', over: 'opacity:1;transform:scale(1.08)' });
     const fadeIn = c.pop(`lbl${k}`, stepAt(k) + 1, { from: 'opacity:0;transform:translateY(6px)', over: 'opacity:1;transform:translateY(-1px)', rest: 'opacity:1;transform:translateY(0)' });
-    const ix = x + (boxW - 9 * P) / 2, iy = by + (boxH - 7 * P) / 2 + 4;
-    c.add(
-      `<g class="${c.anim(rise, k * 0.12)}">` +
-        `<rect x="${x}" y="${by}" width="${boxW}" height="${boxH}" rx="12" fill="${t.empty}" stroke="${t.border}" stroke-width="1.5"/>` +
-        pixelIcon(c, stepIcon(st), ix, iy, P, { fill: t.filled[0] }) +
-        '</g>',
-    );
-    c.add(pixelIcon(c, stepIcon(st), ix, iy, P, { fill: t.lit, kf: lit }));
+    c.add(`<rect x="${x}" y="${by}" width="${boxW}" height="${boxH}" rx="12" fill="${t.empty}" stroke="${t.border}" stroke-width="1.5" class="${c.anim(rise, k * 0.12)}"/>`);
+    const float = c.loop('float', [['0%,100%', 'transform:translateY(0)'], ['50%', 'transform:translateY(-2px)']], { dur: 4.2, delay: settled + k * 0.35 });
+    const ix = x + (boxW - iconSize) / 2, iy = by + (boxH - iconSize) / 2 + 3;
+    c.add(`<g class="${float}"><g class="${c.anim(lit, 0)}">${vectorIcon(stepIcon(st), ix, iy, iconSize, t.lit, 1.5)}</g></g>`);
     // step number in the corner of the box
     c.add(c.text(String(k + 1).padStart(2, '0'), x + 12, by + 22, { size: 13, weight: 700, fill: t.accent, cls: c.anim(fadeIn, 0) }));
     c.add(c.text(truncate(st.name, 19, boxW + gap - 12), x + boxW / 2, by + boxH + 34, { size: 19, weight: 700, anchor: 'middle', cls: c.anim(fadeIn, 0.05) }));
-    // connector to the next step: small squares that fill left to right, ending in a pixel arrowhead
+    // connector to the next step: a solid line that draws towards the next box and ends in an arrowhead
     if (k < n - 1) {
-      const link = c.pop(`link${k}`, stepAt(k) + 2.5, { from: 'opacity:0;transform:scale(.4)', over: 'opacity:1;transform:scale(1.15)' });
-      const cy = by + boxH / 2, x0 = x + boxW + 12, x1 = x + boxW + gap - 12;
-      const head = ['#..', '##.', '###', '##.', '#..'], hp = 4; // 3x5 arrowhead, 4px squares
-      const dotsEnd = x1 - 3 * hp - 8, dots = Math.max(2, Math.floor((dotsEnd - x0) / 15) + 1);
-      for (let d = 0; d < dots; d++) {
-        const dx = round2(x0 + (d * (dotsEnd - x0 - 8)) / (dots - 1));
-        c.add(`<rect x="${dx}" y="${cy - 4}" width="8" height="8" rx="2" fill="${t.filled[0]}"/>`);
-        c.add(`<rect x="${dx}" y="${cy - 4}" width="8" height="8" rx="2" fill="${t.filled[2]}" class="${c.anim(link, d * 0.07)}"/>`);
-      }
-      const ah = [];
-      head.forEach((row, r) => [...row].forEach((ch, q) => ch === '#' && ah.push(`<rect x="${round2(x1 - 3 * hp + q * hp)}" y="${round2(cy - 2.5 * hp + r * hp)}" width="${hp - 0.8}" height="${hp - 0.8}" rx=".8" fill="${t.filled[2]}"/>`)));
-      c.add(`<g class="${c.anim(link, dots * 0.07)}">${ah.join('')}</g>`);
+      const x0 = round2(x + boxW + 12), x1 = round2(x + boxW + gap - 12), L = round2(x1 - 3 - x0);
+      const draw = c.frames(`link${k}`, [[`0%,${stepAt(k) + 2.5}%`, `stroke-dashoffset:${L}`], [`${stepAt(k) + 6}%,100%`, 'stroke-dashoffset:0']]);
+      c.add(`<line x1="${x0}" y1="${cy}" x2="${round2(x1 - 3)}" y2="${cy}" stroke="${t.filled[0]}" stroke-width="3" stroke-linecap="round"/>`);
+      c.add(`<line x1="${x0}" y1="${cy}" x2="${round2(x1 - 3)}" y2="${cy}" stroke="${t.filled[2]}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${L} ${L}" class="${c.anim(draw, 0)}"/>`);
+      const headIn = c.pop(`head${k}`, stepAt(k) + 5.5, { from: 'opacity:0;transform:translateX(-4px)', over: 'opacity:1;transform:translateX(1px)', rest: 'opacity:1;transform:translateX(0)' });
+      c.add(`<path d="M${round2(x1 - 6)} ${cy - 6}l6 6-6 6" fill="none" stroke="${t.filled[2]}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="${c.anim(headIn, 0)}"/>`);
+      // the travelling highlight: one short dash that runs along the line, then waits off the end
+      const seg = 10;
+      const flow = c.loop(`flow${k}`, [['0%', `opacity:.9;stroke-dashoffset:${seg + 3}`], ['70%,100%', `opacity:.9;stroke-dashoffset:${round2(-L - 3)}`]], { dur: 2.8, delay: settled + 0.2 + k * 0.4, ease: 'ease-in-out' });
+      c.add(`<line x1="${x0}" y1="${cy}" x2="${round2(x1 - 3)}" y2="${cy}" stroke="${t.lit}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${seg} ${round2(L + seg)}" opacity="0" class="${flow}"/>`);
     }
   });
-  // principles: key / value lines under the pipeline, each with its own small pixel icon
+  // principles: key / value lines under the pipeline, each with its own vector icon in the same style
   const keyW = Math.max(0, ...principles.map((p) => [...String(p.key)].length)) + 3;
   const lineIn = c.pop('lineIn', stepAt(n - 1) + 6, { from: 'opacity:0;transform:translateX(-12px)', over: 'opacity:1;transform:translateX(1px)', rest: 'opacity:1;transform:translateX(0)' });
-  const pP = 3; // 27x21 px icons
+  const pSize = 24;
   principles.forEach((p, k) => {
     const y = py + k * rowH;
-    const kx = mx + 9 * pP + 14;
+    const kx = mx + pSize + 16;
     const vx = kx + keyW * 20 * MONO;
     c.add(
       `<g class="${c.anim(lineIn, k * 0.18)}">` +
-        pixelIcon(c, iconFor(PRINCIPLE_KEYS, p.key, p.icon), mx, y - 17, pP, { fill: t.lit, gapPx: 0.7 }) +
+        vectorIcon(vectorFor(PRINCIPLE_KEYS, p.key, p.icon), mx, y - 19, pSize, t.lit, 2) +
         c.text(String(p.key), kx, y, { size: 20, weight: 700, fill: t.accent }) +
         c.text(truncate(String(p.value), 20, W - 40 - vx), vx, y, { size: 20 }) +
         '</g>',

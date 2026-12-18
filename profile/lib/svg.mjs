@@ -147,6 +147,7 @@ const letters = (n) => {
 
 // Entrance timing: every card plays its build once (at this fraction of its old loop length) and
 // then stays still, so nothing moves while someone is reading. Reduced motion shows it finished.
+// The only exception is Card.loop: a small, slow, continuous motion (the workflow icons and connectors).
 // GitHub shows the cards as <img> (no JavaScript, no scroll events reach the SVG), so an entrance
 // cannot wait until the card scrolls into view: it starts when the browser loads the image.
 export const SPEED = 0.5;
@@ -194,6 +195,20 @@ export class Card {
     const key = `${name}@${d}`;
     // short upper-case ids (A, B, ... Z, AA, AB ...): the header uses them on thousands of squares
     if (!this.anims.has(key)) this.anims.set(key, { id: letters(this.anims.size), name, d });
+    return this.anims.get(key).id;
+  }
+
+  /**
+   * Class name for a discreet continuous motion: keyframes `name` repeat forever every `dur` seconds,
+   * starting `delay` seconds after the card loads (absolute, not scaled by SPEED). Keep it small:
+   * check.mjs only accepts translations of a few px, scale near 1, opacity of .5 or more, dash flows,
+   * and periods of 2 s or longer. prefers-reduced-motion stops it like every other animation.
+   */
+  loop(name, stops, { dur = 4, delay = 0, ease = 'ease-in-out' } = {}) {
+    this.frames(name, stops);
+    const d = Math.max(0, Math.round(delay * 25) / 25);
+    const key = `loop:${name}@${dur}@${d}@${ease}`;
+    if (!this.anims.has(key)) this.anims.set(key, { id: letters(this.anims.size), name, d, loop: { dur, ease } });
     return this.anims.get(key).id;
   }
 
@@ -276,7 +291,10 @@ export class Card {
     }
     const kfCss = [...this.kfs].map(([name, stops]) => `@keyframes ${name}{${stops.map(([p, d]) => `${p}{${d}}`).join('')}}`);
     const animCss = [...this.anims.values()].map(
-      ({ id, name, d }) => `.${id}{animation:${name} ${round(this.cycle * SPEED)}s cubic-bezier(.3,.7,.35,1) ${round(d * SPEED)}s 1 both}`,
+      ({ id, name, d, loop }) =>
+        loop
+          ? `.${id}{animation:${name} ${round(loop.dur)}s ${loop.ease} ${round(d)}s infinite both}`
+          : `.${id}{animation:${name} ${round(this.cycle * SPEED)}s cubic-bezier(.3,.7,.35,1) ${round(d * SPEED)}s 1 both}`,
     );
     const ids = [...this.anims.values()].map(({ id }) => `.${id}`);
     const css = [

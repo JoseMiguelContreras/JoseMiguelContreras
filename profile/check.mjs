@@ -1,5 +1,6 @@
 // Checks every card: well-formed XML, GitHub-safe (no scripts, no outside files,
-// no event handlers), embedded font present, and that librsvg (via sharp) can draw it.
+// no event handlers), embedded font present, motion kept discreet (entrances once, loops small
+// and slow, all stopped by reduced motion), and that librsvg (via sharp) can draw it.
 // Also checks README.md image references and alt text.
 // Optional: node profile/check.mjs <dir> also saves a PNG of each card's resting state there.
 import { readdir, readFile, mkdir } from 'node:fs/promises';
@@ -88,11 +89,58 @@ function githubSafe(svg) {
   if (!/@font-face\{font-family:'JBM'/.test(svg)) problems.push('no embedded JetBrains Mono');
   if (!/@media \(prefers-reduced-motion:reduce\)/.test(svg)) problems.push('no reduced-motion rule');
   if (!/@keyframes/.test(svg)) problems.push('no keyframes');
-  // entrances play once and then stay still: no infinite loops or repeated blinking
-  const plain = svg.replace(/url\(data:[^)]*\)|href="data:[^"]*"/g, ''); // embedded font/images left out
-  if (/infinite|animation-iteration-count/.test(plain)) problems.push('has a repeating animation');
-  for (const m of plain.matchAll(/animation:([^;}]*)/g)) if (!/\s1\s+both\s*$|^none!important$/.test(m[1].trim())) problems.push(`animation not played exactly once: ${m[1].trim().slice(0, 50)}`);
+  problems.push(...motionProblems(svg));
   return problems;
+}
+
+/**
+ * Motion guard. Entrances play exactly once. A continuous (infinite) animation is accepted only when
+ * it is discreet: a period of 2 s or more, and keyframes that change nothing but a small translation
+ * (4 px at most), a scale between .95 and 1.05, an opacity of .5 or more, or a dash offset (a highlight
+ * running along a line). Reduced motion must stop everything (checked above).
+ */
+function motionProblems(svg) {
+  const problems = [];
+  const plain = svg.replace(/url\(data:[^)]*\)|href="data:[^"]*"/g, ''); // embedded font/images left out
+  if (/animation-iteration-count/.test(plain)) problems.push('uses animation-iteration-count (use the animation shorthand)');
+  if (!/@media \(prefers-reduced-motion:reduce\)\{\*\{animation:none!important\}\}/.test(plain)) problems.push('reduced motion does not stop every animation');
+  const keyframes = new Map();
+  for (const m of plain.matchAll(/@keyframes ([\w-]+)\{((?:[^{}]*\{[^{}]*\})*)\}/g)) keyframes.set(m[1], [...m[2].matchAll(/\{([^{}]*)\}/g)].map((s) => s[1]));
+  for (const m of plain.matchAll(/animation:([^;}]*)/g)) {
+    const decl = m[1].trim();
+    if (decl === 'none!important') continue;
+    const parts = decl.split(/\s+/);
+    const [name, dur] = [parts[0], parseFloat(parts[1])];
+    const count = parts[parts.length - 2];
+    if (count === '1') continue;
+    if (count !== 'infinite') {
+      problems.push(`animation neither played once nor a discreet loop: ${decl.slice(0, 50)}`);
+      continue;
+    }
+    if (!(dur >= 2)) problems.push(`loop ${name} repeats faster than every 2 s`);
+    const stops = keyframes.get(name);
+    if (!stops) {
+      problems.push(`loop ${name} has no keyframes`);
+      continue;
+    }
+    for (const stop of stops)
+      for (const prop of stop.split(';').filter(Boolean)) {
+        const [k, v] = [prop.slice(0, prop.indexOf(':')).trim(), prop.slice(prop.indexOf(':') + 1).trim()];
+        if (k === 'opacity') {
+          if (!(parseFloat(v) >= 0.5)) problems.push(`loop ${name} fades below .5 (blinking)`);
+        } else if (k === 'transform') {
+          for (const f of v.matchAll(/([a-zA-Z]+)\(([^)]*)\)/g)) {
+            const nums = f[2].split(',').map((x) => parseFloat(x));
+            if (/^translate[XY]?$/.test(f[1])) {
+              if (nums.some((x) => Math.abs(x) > 4)) problems.push(`loop ${name} moves more than 4 px`);
+            } else if (/^scale[XY]?$/.test(f[1])) {
+              if (nums.some((x) => x < 0.95 || x > 1.05)) problems.push(`loop ${name} scales beyond .95-1.05`);
+            } else problems.push(`loop ${name} uses ${f[1]}()`);
+          }
+        } else if (k !== 'stroke-dashoffset') problems.push(`loop ${name} animates ${k}`);
+      }
+  }
+  return [...new Set(problems)];
 }
 
 let failed = 0;
