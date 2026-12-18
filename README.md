@@ -10,7 +10,7 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg?v=b9bcbc9"><img src="profile/cards/about-light.svg?v=c242cc9" alt="Sobre mí: Diseñando y construyendo arquitecturas web y APIs escalables (APIs REST, validación de datos y estructura clara desde el inicio), este mes; Profundizando en arquitectura de sistemas, rendimiento y buenas prácticas (Diseño modular, rendimiento y buenas prácticas aplicadas a proyectos), el mes pasado; Optimizando servicios, bases de datos y flujos de despliegue (Optimización de consultas, bases de datos y entornos de despliegue), hace 2 meses; Iniciando en el desarrollo de software (Primeros programas en Python y bases de lógica y programación), hace 4 años" width="100%"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/workflow-dark.svg?v=85af625"><img src="profile/cards/workflow-light.svg?v=85dac89" alt="Cómo trabajo: Diseño → API → Datos → Pruebas → Docker → Despliegue. seguridad: validación y control de acceso desde el diseño; código: claro, modular y fácil de mantener; entrega: contenedores y despliegues limpios y repetibles; pruebas: automatizadas antes de cada despliegue" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/workflow-dark.svg?v=da49cee"><img src="profile/cards/workflow-light.svg?v=3bbe4ce" alt="Cómo trabajo: Diseño → API → Datos → Pruebas → Docker → Despliegue. seguridad: validación y control de acceso desde el diseño; código: claro, modular y fácil de mantener; entrega: contenedores y despliegues limpios y repetibles; pruebas: automatizadas antes de cada despliegue" width="100%"></picture>
 </p>
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg?v=7590ba2"><img src="profile/cards/stack-light.svg?v=19db24a" alt="Tecnologías. lenguajes: Python, TypeScript, JavaScript, C#. frontend: React, Next.js, HTML5, CSS3. backend: Node.js, FastAPI, Flask. datos: PostgreSQL, MySQL. devops y cloud: Docker, AWS, Linux" width="100%"></picture>
@@ -19,14 +19,14 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/chapter-actividad-dark.svg?v=eb0a057"><img src="profile/cards/chapter-actividad-light.svg?v=940ae12" alt="Capítulo 02: actividad" width="100%"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=a10d661"><img src="profile/cards/stats-light.svg?v=c1ff7f4" alt="Estadísticas de GitHub (repositorios públicos): 20 commits, 0 pull requests, 0 issues, 1 estrella, 9 repositorios, 1 seguidor" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=b680f7f"><img src="profile/cards/stats-light.svg?v=49e90e4" alt="Estadísticas de GitHub (repositorios públicos): 21 commits, 0 pull requests, 0 issues, 1 estrella, 9 repositorios, 1 seguidor" width="49%"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=f2db052"><img src="profile/cards/languages-light.svg?v=f108c5b" alt="Lenguajes (8 repos públicos · 7 lenguajes): Python 37.4% (en 3 repos), HTML 33.0% (en 6 repos), CSS 21.5% (en 5 repos), JavaScript 8.1% (en 3 repos), Otros 0.1% (3 lenguajes más)" width="49%"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=6d41d4b"><img src="profile/cards/streak-light.svg?v=8a7a1a7" alt="Contribuciones: 1,298 en el último año, racha actual de 23 días, racha más larga de 23 días" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=4983bb2"><img src="profile/cards/streak-light.svg?v=69b70d3" alt="Contribuciones: 1,299 en el último año, racha actual de 23 días, racha más larga de 23 días" width="100%"></picture>
 </p>
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/weekly-dark.svg?v=fe624fe"><img src="profile/cards/weekly-light.svg?v=fac7371" alt="Ritmo semanal: día más activo jueves, 24.6 contribuciones por semana de promedio, 74% de lunes a viernes" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/weekly-dark.svg?v=3fcdbed"><img src="profile/cards/weekly-light.svg?v=6f86074" alt="Ritmo semanal: día más activo jueves, 24.6 contribuciones por semana de promedio, 74% de lunes a viernes" width="100%"></picture>
 </p>
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/chapter-proyectos-dark.svg?v=f1b4f50"><img src="profile/cards/chapter-proyectos-light.svg?v=b54a92a" alt="Capítulo 03: proyectos" width="100%"></picture>
