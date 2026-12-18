@@ -147,6 +147,8 @@ const letters = (n) => {
 
 // Entrance timing: every card plays its build once (at this fraction of its old loop length) and
 // then stays still, so nothing moves while someone is reading. Reduced motion shows it finished.
+// GitHub shows the cards as <img> (no JavaScript, no scroll events reach the SVG), so an entrance
+// cannot wait until the card scrolls into view: it starts when the browser loads the image.
 export const SPEED = 0.5;
 
 export class Card {

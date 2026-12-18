@@ -281,66 +281,104 @@ const STEP_ICONS = {
   test: ['........#', '.......##', '#.....##.', '##...##..', '.##.##...', '..###....', '...#.....'],
   container: ['.........', '#########', '#.#.#.#.#', '#.#.#.#.#', '#.#.#.#.#', '#########', '.........'],
   deploy: ['....#....', '...###...', '..#####..', '.#######.', '...###...', '...###...', '...###...'],
+  lock: ['...###...', '..#...#..', '..#...#..', '.#######.', '.###.###.', '.###.###.', '.#######.'],
+  // stack areas
+  code: ['#........', '.#.......', '..#......', '...#.....', '..#......', '.#.......', '#...#####'],
+  browser: ['#########', '#.#.#...#', '#########', '#.......#', '#.......#', '#.......#', '#########'],
+  server: ['#########', '#.#.....#', '#########', '.........', '#########', '#.#.....#', '#########'],
+  cloud: ['...###...', '..#...#..', '.#.....#.', '##.....##', '#.......#', '#.......#', '.#######.'],
   step: ['.........', '..#####..', '..#####..', '..#####..', '..#####..', '..#####..', '.........'],
 };
 const STEP_KEYS = [
   [/dise|design|plan/, 'design'], [/api|backend|servicio/, 'api'], [/dato|data|db|base/, 'data'],
   [/prueba|test|qa/, 'test'], [/docker|contenedor|container|build/, 'container'], [/desplie|deploy|release|prod/, 'deploy'],
 ];
-const stepIcon = (s) => STEP_ICONS[s.icon] || STEP_ICONS[(STEP_KEYS.find(([re]) => re.test(s.name.toLowerCase())) || [])[1]] || STEP_ICONS.step;
+const PRINCIPLE_KEYS = [
+  [/segur|secur|acceso|auth/, 'lock'], [/c[oó]dig|code|arquitect/, 'api'], [/entreg|deliver|desplie|deploy/, 'deploy'],
+  [/prueba|test|calidad|qa/, 'test'], [/dato|data/, 'data'], [/dise|design/, 'design'],
+];
+const AREA_KEYS = [
+  [/lengua|language|c[oó]dig/, 'code'], [/front|web|ui/, 'browser'], [/back|servidor|server|api/, 'server'],
+  [/dato|data|db|base/, 'data'], [/devops|cloud|nube|infra|deploy/, 'cloud'], [/test|prueba/, 'test'],
+];
+const iconFor = (keys, name, forced) => STEP_ICONS[forced] || STEP_ICONS[(keys.find(([re]) => re.test(String(name).toLowerCase())) || [])[1]] || STEP_ICONS.step;
+const stepIcon = (s) => iconFor(STEP_KEYS, s.name, s.icon);
+
+/**
+ * A 9x7 pixel icon drawn with squares of size P. With `lit`, a dim copy sits underneath and the lit
+ * squares appear in a diagonal sweep (top-left first); without it the icon is drawn once in `fill`.
+ */
+function pixelIcon(c, icon, x, y, P, { fill, dim, kf, delay = 0, step = 0.02, gapPx = P * 0.2 } = {}) {
+  const s = round2(P - gapPx), rx = round2(Math.max(0.8, P * 0.2));
+  const under = [], over = [];
+  icon.forEach((row, r) => [...row].forEach((ch, q) => {
+    if (ch !== '#') return;
+    const px = round2(x + q * P), py = round2(y + r * P);
+    if (dim) under.push(`<rect x="${px}" y="${py}" width="${s}" height="${s}" rx="${rx}" fill="${dim}"/>`);
+    over.push(`<rect x="${px}" y="${py}" width="${s}" height="${s}" rx="${rx}" fill="${fill}"${kf ? ` class="${c.anim(kf, delay + (q + r) * step)}"` : ''}/>`);
+  }));
+  return (under.length ? `<g>${under.join('')}</g>` : '') + `<g>${over.join('')}</g>`;
+}
 
 function workflow(t) {
   const wf = cfg.workflow || {};
   const steps = (wf.steps || []).slice(0, 6).map((s) => (typeof s === 'string' ? { name: s } : s));
   const principles = (wf.principles || []).slice(0, 4);
-  const W = FULL, boxW = 120, boxH = 100, mx = 48, by = 86;
+  const W = FULL, boxW = 136, boxH = 112, mx = 48, by = 86;
   const n = Math.max(1, steps.length);
   const gap = n > 1 ? (W - 2 * mx - n * boxW) / (n - 1) : 0;
-  const py = by + boxH + 82;
-  const H = py + Math.max(0, principles.length - 1) * 34 + 50;
+  const py = by + boxH + 84;
+  const rowH = 36;
+  const H = py + Math.max(0, principles.length - 1) * rowH + 50;
   const c = new Card({ w: W, h: H, theme: t, cycle: 14, command: 'cat ~/workflow.md', index: SECTION.workflow, title: 'Cómo trabajo' });
-  const pop = c.pop('sq', 0);
-  // each step lights up in turn: 6 steps over ~40% of the cycle, then everything holds
-  const stepAt = (k) => 6 + k * 6;
-  const P = 7; // icon pixel size
+  // entrance, played once: the boxes rise in one after another, then each step lights up in turn
+  // (its icon in a diagonal sweep, its number and name, then the connector to the next step)
+  const rise = c.pop('rise', 0, { from: 'opacity:0;transform:translateY(14px)', over: 'opacity:1;transform:translateY(-2px)', rest: 'opacity:1;transform:translateY(0)' });
+  const stepAt = (k) => 8 + k * 5.5;
+  const P = 8; // icon pixel size: 9x7 squares, 72x56 px
   steps.forEach((st, k) => {
-    const x = mx + k * (boxW + gap);
-    const lit = c.pop(`step${k}`, stepAt(k), { from: 'opacity:0;transform:scale(.4)', over: 'opacity:1;transform:scale(1.3)' });
-    c.add(`<rect x="${x}" y="${by}" width="${boxW}" height="${boxH}" rx="12" fill="${t.empty}" stroke="${t.border}" stroke-width="1.5" class="${c.anim(pop, k * 0.08)}"/>`);
-    const icon = stepIcon(st);
-    const ix = x + (boxW - 9 * P) / 2, iy = by + (boxH - 7 * P) / 2;
-    const dim = [], on = [];
-    icon.forEach((row, r) => [...row].forEach((ch, q) => {
-      if (ch !== '#') return;
-      const px = ix + q * P, pyy = iy + r * P;
-      dim.push(`<rect x="${px}" y="${pyy}" width="${P - 1.4}" height="${P - 1.4}" rx="1.4" fill="${t.filled[0]}"/>`);
-      on.push(`<rect x="${px}" y="${pyy}" width="${P - 1.4}" height="${P - 1.4}" rx="1.4" fill="${t.lit}" class="${c.anim(lit, (q + r) * 0.02)}"/>`);
-    }));
-    c.add(`<g class="${c.anim(pop, k * 0.08 + 0.1)}">${dim.join('')}</g><g>${on.join('')}</g>`);
-    c.add(c.text(truncate(st.name, 19, boxW + gap - 12), x + boxW / 2, by + boxH + 34, { size: 19, weight: 700, anchor: 'middle', cls: c.anim(c.pop(`lbl${k}`, stepAt(k)), 0) }));
-    // connector to the next step: a row of small squares that fills left to right
+    const x = round2(mx + k * (boxW + gap));
+    const lit = c.pop(`step${k}`, stepAt(k), { from: 'opacity:0;transform:scale(.5)', over: 'opacity:1;transform:scale(1.12)' });
+    const fadeIn = c.pop(`lbl${k}`, stepAt(k) + 1, { from: 'opacity:0;transform:translateY(6px)', over: 'opacity:1;transform:translateY(-1px)', rest: 'opacity:1;transform:translateY(0)' });
+    const ix = x + (boxW - 9 * P) / 2, iy = by + (boxH - 7 * P) / 2 + 4;
+    c.add(
+      `<g class="${c.anim(rise, k * 0.12)}">` +
+        `<rect x="${x}" y="${by}" width="${boxW}" height="${boxH}" rx="12" fill="${t.empty}" stroke="${t.border}" stroke-width="1.5"/>` +
+        pixelIcon(c, stepIcon(st), ix, iy, P, { fill: t.filled[0] }) +
+        '</g>',
+    );
+    c.add(pixelIcon(c, stepIcon(st), ix, iy, P, { fill: t.lit, kf: lit }));
+    // step number in the corner of the box
+    c.add(c.text(String(k + 1).padStart(2, '0'), x + 12, by + 22, { size: 13, weight: 700, fill: t.accent, cls: c.anim(fadeIn, 0) }));
+    c.add(c.text(truncate(st.name, 19, boxW + gap - 12), x + boxW / 2, by + boxH + 34, { size: 19, weight: 700, anchor: 'middle', cls: c.anim(fadeIn, 0.05) }));
+    // connector to the next step: small squares that fill left to right, ending in a pixel arrowhead
     if (k < n - 1) {
-      const cx0 = x + boxW + 12, span = gap - 24, dots = Math.max(2, Math.floor(span / 16));
-      const link = c.pop(`link${k}`, stepAt(k) + 2, { from: 'opacity:0;transform:scale(.3)', over: 'opacity:1;transform:scale(1.3)' });
+      const link = c.pop(`link${k}`, stepAt(k) + 2.5, { from: 'opacity:0;transform:scale(.4)', over: 'opacity:1;transform:scale(1.15)' });
+      const cy = by + boxH / 2, x0 = x + boxW + 12, x1 = x + boxW + gap - 12;
+      const head = ['#..', '##.', '###', '##.', '#..'], hp = 4; // 3x5 arrowhead, 4px squares
+      const dotsEnd = x1 - 3 * hp - 8, dots = Math.max(2, Math.floor((dotsEnd - x0) / 15) + 1);
       for (let d = 0; d < dots; d++) {
-        const dx = cx0 + (d * span) / (dots - 1) - 4;
-        c.add(`<rect x="${dx}" y="${by + boxH / 2 - 4}" width="8" height="8" rx="2" fill="${t.filled[0]}"/>`);
-        c.add(`<rect x="${dx}" y="${by + boxH / 2 - 4}" width="8" height="8" rx="2" fill="${t.filled[2]}" class="${c.anim(link, d * 0.06)}"/>`);
+        const dx = round2(x0 + (d * (dotsEnd - x0 - 8)) / (dots - 1));
+        c.add(`<rect x="${dx}" y="${cy - 4}" width="8" height="8" rx="2" fill="${t.filled[0]}"/>`);
+        c.add(`<rect x="${dx}" y="${cy - 4}" width="8" height="8" rx="2" fill="${t.filled[2]}" class="${c.anim(link, d * 0.07)}"/>`);
       }
+      const ah = [];
+      head.forEach((row, r) => [...row].forEach((ch, q) => ch === '#' && ah.push(`<rect x="${round2(x1 - 3 * hp + q * hp)}" y="${round2(cy - 2.5 * hp + r * hp)}" width="${hp - 0.8}" height="${hp - 0.8}" rx=".8" fill="${t.filled[2]}"/>`)));
+      c.add(`<g class="${c.anim(link, dots * 0.07)}">${ah.join('')}</g>`);
     }
   });
-  // principles: key / value lines under the pipeline
+  // principles: key / value lines under the pipeline, each with its own small pixel icon
   const keyW = Math.max(0, ...principles.map((p) => [...String(p.key)].length)) + 3;
-  const fade = c.frames('lineIn', [
-    ['0%,40%', 'opacity:0;transform:translateX(-10px)'],
-    ['46%,100%', 'opacity:1;transform:translateX(0)'],
-  ]);
+  const lineIn = c.pop('lineIn', stepAt(n - 1) + 6, { from: 'opacity:0;transform:translateX(-12px)', over: 'opacity:1;transform:translateX(1px)', rest: 'opacity:1;transform:translateX(0)' });
+  const pP = 3; // 27x21 px icons
   principles.forEach((p, k) => {
-    const y = py + k * 34;
-    const vx = mx + 26 + keyW * 20 * MONO;
+    const y = py + k * rowH;
+    const kx = mx + 9 * pP + 14;
+    const vx = kx + keyW * 20 * MONO;
     c.add(
-      `<g class="${c.anim(fade, k * 0.2)}"><rect x="${mx}" y="${y - 13}" width="12" height="12" rx="2.5" fill="${t.lit}"/>` +
-        c.text(String(p.key), mx + 26, y, { size: 20, weight: 700, fill: t.accent }) +
+      `<g class="${c.anim(lineIn, k * 0.18)}">` +
+        pixelIcon(c, iconFor(PRINCIPLE_KEYS, p.key, p.icon), mx, y - 17, pP, { fill: t.lit, gapPx: 0.7 }) +
+        c.text(String(p.key), kx, y, { size: 20, weight: 700, fill: t.accent }) +
         c.text(truncate(String(p.value), 20, W - 40 - vx), vx, y, { size: 20 }) +
         '</g>',
     );
@@ -375,7 +413,14 @@ function stack(t) {
     );
   };
   let c;
-  const flipKf = () => c.pop('flip', 0, { from: 'opacity:0;transform:scaleX(0)', over: 'opacity:1;transform:scaleX(1.08)', rest: 'opacity:1;transform:scaleX(1)' });
+  // tiles rise into place one after another (played once, no flipping or flashing)
+  const flipKf = () => c.pop('tileIn', 0, { from: 'opacity:0;transform:translateY(12px) scale(.94)', over: 'opacity:1;transform:translateY(-2px) scale(1.02)', rest: 'opacity:1;transform:translateY(0) scale(1)' });
+  // high-level summary on the right of the title row: how many tools and areas
+  const summary = () => {
+    const areas = new Set(list.map((x) => x.cat).filter(Boolean)).size;
+    const label = `${list.length} ${list.length === 1 ? 'tecnología' : 'tecnologías'}${areas ? ` · ${areas} ${areas === 1 ? 'área' : 'áreas'}` : ''}`;
+    c.add(c.text(label, W - 44, 52, { size: 17, fill: t.muted, anchor: 'end', cls: c.anim(c.frames('titleText', [['0%', 'opacity:0'], ['4%,100%', 'opacity:1']]), 0.3) }));
+  };
 
   if (!grouped) {
     // plain list: 8 tiles per row, as before
@@ -384,6 +429,7 @@ function stack(t) {
     const H = Math.round(top + rows * tile + (rows - 1) * gap + 40);
     c = new Card({ w: W, h: H, theme: t, cycle: 12, command: 'ls ~/stack', index: SECTION.stack, title: `Tecnologías: ${list.map((x) => x.name).join(', ')}` });
     const flip = flipKf();
+    summary();
     list.forEach((x, i) => c.add(tileOf(x, mx + (i % per) * (tile + gap), top + Math.floor(i / per) * (tile + gap), tile, c.anim(flip, i * 0.08))));
     return c;
   }
@@ -413,27 +459,28 @@ function stack(t) {
   const H = Math.round(top + rows.length * blockH + (rows.length - 1) * rowGap + 38);
   c = new Card({ w: W, h: H, theme: t, cycle: 12, command: 'ls ~/stack', index: SECTION.stack, title: `Tecnologías: ${list.map((x) => x.name).join(', ')}` });
   const flip = flipKf();
-  const blockIn = c.pop('block', 0, { from: 'opacity:0;transform:translateY(8px)', over: 'opacity:1;transform:translateY(-1px)', rest: 'opacity:1;transform:translateY(0)' });
-  let n = 0;
+  summary();
+  const blockIn = c.pop('block', 0, { from: 'opacity:0;transform:translateY(10px)', over: 'opacity:1;transform:translateY(-1px)', rest: 'opacity:1;transform:translateY(0)' });
+  const areaLit = c.pop('areaLit', 4, { from: 'opacity:0;transform:scale(.5)', over: 'opacity:1;transform:scale(1.12)' });
+  const aP = 2.8; // area icons: 9x7 squares of 2.8 px, the same pixel style as the workflow card
   rows.forEach((row, r) => {
     const rowW = row.reduce((w, p) => w + p.items.length * tile, 0) + fixed(row);
     let x = (W - rowW) / 2;
     const y = top + r * (blockH + rowGap);
     row.forEach((p, k) => {
       const bw = p.items.length * tile + (p.items.length - 1) * gIn + 2 * pad;
-      const delay = r * 0.3 + k * 0.12;
+      const delay = r * 0.35 + k * 0.14;
+      const icon = iconFor(AREA_KEYS, p.cat || '');
       c.add(
         `<g class="${c.anim(blockIn, delay)}">` +
           `<rect x="${round2(x)}" y="${y}" width="${round2(bw)}" height="${blockH}" rx="14" fill="${t.card}" stroke="${t.border}" stroke-width="1.5"/>` +
-          `<rect x="${round2(x + pad)}" y="${y + 15}" width="10" height="10" rx="2" fill="${t.lit}"/>` +
-          c.text(truncate(p.cat || '', 16, bw - 2 * pad - 50), x + pad + 18, y + 25, { size: 16, weight: 700, fill: t.text }) +
-          c.text(String(p.items.length), x + bw - pad, y + 25, { size: 15, fill: t.muted, anchor: 'end' }) +
+          pixelIcon(c, icon, x + pad, y + 11, aP, { fill: t.filled[0], gapPx: 0.5 }) +
+          c.text(truncate(p.cat || '', 16, bw - 2 * pad - 70), x + pad + 9 * aP + 10, y + 26, { size: 16, weight: 700, fill: t.text }) +
+          c.text(`${p.items.length}`, x + bw - pad, y + 26, { size: 15, fill: t.muted, anchor: 'end' }) +
           '</g>',
       );
-      p.items.forEach((it, j) => {
-        c.add(tileOf(it, x + pad + j * (tile + gIn), y + labelH, tile, c.anim(flip, delay + 0.1 + j * 0.06)));
-        n++;
-      });
+      c.add(pixelIcon(c, icon, x + pad, y + 11, aP, { fill: t.lit, gapPx: 0.5, kf: areaLit, delay, step: 0.015 }));
+      p.items.forEach((it, j) => c.add(tileOf(it, x + pad + j * (tile + gIn), y + labelH, tile, c.anim(flip, delay + 0.12 + j * 0.07))));
       x += bw + gOut;
     });
   });
@@ -505,18 +552,24 @@ function stats(t) {
 // the profile repository itself is left out; "bytes": GitHub's raw byte totals across all repositories.
 const languageMode = () => (cfg.languages?.mode === 'bytes' || !data.repoLanguages?.length ? 'bytes' : 'perRepo');
 
+// public repositories that count for the languages card (the profile repo and excludeRepos left out)
+function languageRepos() {
+  if (languageMode() !== 'perRepo') return [];
+  const skip = new Set([String(cfg.username).toLowerCase(), ...(cfg.languages?.excludeRepos || []).map((r) => String(r).toLowerCase())]);
+  return data.repoLanguages.filter((r) => !skip.has(String(r.repo).toLowerCase()) && r.languages.some((l) => l.size > 0));
+}
+
 function languageEntries() {
   let langs;
   if (languageMode() === 'perRepo') {
-    const skip = new Set([String(cfg.username).toLowerCase(), ...(cfg.languages?.excludeRepos || []).map((r) => String(r).toLowerCase())]);
     const share = new Map();
-    for (const r of data.repoLanguages) {
-      if (skip.has(String(r.repo).toLowerCase())) continue;
+    for (const r of languageRepos()) {
       const total = r.languages.reduce((s, l) => s + l.size, 0);
-      if (!total) continue;
       for (const l of r.languages) {
-        const e = share.get(l.name) || { name: l.name, color: l.color, size: 0 };
+        if (!l.size) continue;
+        const e = share.get(l.name) || { name: l.name, color: l.color, size: 0, repos: 0 };
         e.size += l.size / total;
+        e.repos++; // in how many public repositories this language appears
         share.set(l.name, e);
       }
     }
@@ -524,7 +577,7 @@ function languageEntries() {
   } else langs = [...data.languages];
   langs = langs.filter((l) => l.size > 0).sort((a, b) => b.size - a.size);
   // up to 5 legend rows: four named languages and "Otros" for the rest
-  let entries = langs.length > 5 ? [...langs.slice(0, 4), { name: 'Otros', size: langs.slice(4).reduce((s, l) => s + l.size, 0) }] : langs;
+  let entries = langs.length > 5 ? [...langs.slice(0, 4), { name: 'Otros', size: langs.slice(4).reduce((s, l) => s + l.size, 0), others: langs.length - 4 }] : langs;
   const total = entries.reduce((s, l) => s + l.size, 0);
   if (!total) return [];
   entries = entries.map((l) => ({ ...l, exact: (l.size / total) * 100 }));
@@ -535,36 +588,53 @@ function languageEntries() {
   return entries;
 }
 
+// "6 repos públicos · 5 lenguajes" (only public repositories, nothing private or from organizations)
+function languageSummary() {
+  const n = new Set((languageMode() === 'perRepo' ? languageRepos().flatMap((r) => r.languages) : data.languages).filter((l) => l.size > 0).map((l) => l.name)).size;
+  const langs = `${n} ${n === 1 ? 'lenguaje' : 'lenguajes'}`;
+  if (languageMode() !== 'perRepo') return `${langs} · repos públicos`;
+  const r = languageRepos().length;
+  return `${r} ${r === 1 ? 'repo público' : 'repos públicos'} · ${langs}`;
+}
+// second legend line: "en 3 repos", or for "Otros" how many languages it groups
+const languageDetail = (l) => (l.others ? `${l.others} lenguajes más` : l.repos ? `en ${l.repos} ${l.repos === 1 ? 'repo' : 'repos'}` : '');
+
 function languages(t) {
   const W = HALF, H = 420;
   const c = new Card({ w: W, h: H, theme: t, cycle: 12, command: 'linguist --breakdown', index: SECTION.languages, title: 'Lenguajes' });
   c.sampleLabel(data.sample);
   const entries = languageEntries();
-  const cell = 25, x0 = 40, y0 = 104;
+  // high-level line under the title: how many public repositories and languages are behind the grid
+  c.add(c.text(languageSummary(), 40, 90, { size: 17, fill: t.muted, cls: c.anim(c.frames('titleText', [['0%', 'opacity:0'], ['4%,100%', 'opacity:1']]), 0.3) }));
+  const cell = 25, x0 = 40, y0 = 112;
   const pop = c.pop('sq', 0);
   const fill = c.pop('fill', 8);
   const colors = [...[3, 2, 1, 0].map((k) => t.filled[k]), t.muted];
   const owner = [];
   entries.forEach((l, k) => { for (let i = 0; i < l.cells; i++) owner.push(k); });
+  // empty squares appear in a diagonal wave, then the colours fill in reading order
   for (let i = 0; i < 100; i++) {
-    const x = x0 + (i % 10) * cell, y = y0 + Math.floor(i / 10) * cell;
-    c.add(`<rect x="${x}" y="${y}" width="${cell - 4}" height="${cell - 4}" rx="3" fill="${t.empty}" class="${c.anim(pop, (i % 10) * 0.03 + Math.floor(i / 10) * 0.03)}"/>`);
+    const q = i % 10, r = Math.floor(i / 10);
+    const x = x0 + q * cell, y = y0 + r * cell;
+    c.add(`<rect x="${x}" y="${y}" width="${cell - 4}" height="${cell - 4}" rx="3" fill="${t.empty}" class="${c.anim(pop, (q + r) * 0.03)}"/>`);
     if (owner[i] !== undefined) c.add(`<rect x="${x}" y="${y}" width="${cell - 4}" height="${cell - 4}" rx="3" fill="${colors[owner[i]]}" class="${c.anim(fill, i * 0.017)}"/>`);
   }
   const lx = 320;
   const fade = c.pop('legend', 6, { from: 'opacity:0;transform:translateX(-10px)', over: 'opacity:1;transform:translateX(2px)', rest: 'opacity:1;transform:translateX(0)' });
   if (!entries.length) c.add(c.text('Aún no hay datos de lenguajes', lx, 140, { size: 18, fill: t.muted }));
   entries.forEach((l, k) => {
-    const y = 124 + k * 44;
+    const y = 130 + k * 46;
+    const sub = languageDetail(l);
     c.add(
-      `<g class="${c.anim(fade, k * 0.25)}"><rect x="${lx}" y="${y - 16}" width="20" height="20" rx="3" fill="${colors[k]}"/>` +
+      `<g class="${c.anim(fade, k * 0.22)}"><rect x="${lx}" y="${y - 16}" width="20" height="20" rx="3" fill="${colors[k]}"/>` +
         c.text(truncate(l.name, 19, 150), lx + 32, y, { size: 19 }) +
         c.text(`${l.exact.toFixed(1)}%`, W - 40, y, { size: 19, weight: 700, anchor: 'end' }) +
+        (sub ? c.text(sub, lx + 32, y + 19, { size: 14, fill: t.muted }) : '') +
         '</g>',
     );
   });
-  c.add(c.text('1 cuadro = 1%', lx, y0 + 10 * cell + 10, { size: 15, fill: t.muted }));
-  c.add(c.text(languageMode() === 'perRepo' ? 'cada repositorio cuenta igual' : 'por tamaño de código', lx, y0 + 10 * cell + 32, { size: 15, fill: t.muted }));
+  c.add(c.text('1 cuadro = 1%', lx, y0 + 10 * cell + 4, { size: 15, fill: t.muted }));
+  c.add(c.text(languageMode() === 'perRepo' ? 'cada repositorio cuenta igual' : 'por tamaño de código', lx, y0 + 10 * cell + 26, { size: 15, fill: t.muted }));
   return c;
 }
 
@@ -844,7 +914,7 @@ const cards = [
     file: 'stats', build: stats,
     alt: `Estadísticas de GitHub${sampleNote} (repositorios públicos): ${plural(data.totals.commits, 'commit', 'commits')}, ${plural(data.totals.pullRequests, 'pull request', 'pull requests')}, ${plural(data.totals.issues, 'issue', 'issues')}, ${plural(data.totals.stars, 'estrella', 'estrellas')}, ${plural(data.totals.repos, 'repositorio', 'repositorios')}, ${plural(data.followers, 'seguidor', 'seguidores')}`,
   },
-  { file: 'languages', build: languages, alt: `Lenguajes${sampleNote}: ${langs.map((l) => `${l.name} ${l.exact.toFixed(1)}%`).join(', ') || 'sin datos todavía'}` },
+  { file: 'languages', build: languages, alt: `Lenguajes${sampleNote} (${languageSummary()}): ${langs.map((l) => `${l.name} ${l.exact.toFixed(1)}%${languageDetail(l) ? ` (${languageDetail(l)})` : ''}`).join(', ') || 'sin datos todavía'}` },
   {
     file: 'streak', build: streak,
     alt: `Contribuciones${sampleNote}: ${fmtNum(data.yearTotal)} en el último año, racha actual de ${plural(current.length, 'día', 'días')}, racha más larga de ${plural(longest.length, 'día', 'días')}`,

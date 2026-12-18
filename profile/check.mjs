@@ -88,6 +88,10 @@ function githubSafe(svg) {
   if (!/@font-face\{font-family:'JBM'/.test(svg)) problems.push('no embedded JetBrains Mono');
   if (!/@media \(prefers-reduced-motion:reduce\)/.test(svg)) problems.push('no reduced-motion rule');
   if (!/@keyframes/.test(svg)) problems.push('no keyframes');
+  // entrances play once and then stay still: no infinite loops or repeated blinking
+  const plain = svg.replace(/url\(data:[^)]*\)|href="data:[^"]*"/g, ''); // embedded font/images left out
+  if (/infinite|animation-iteration-count/.test(plain)) problems.push('has a repeating animation');
+  for (const m of plain.matchAll(/animation:([^;}]*)/g)) if (!/\s1\s+both\s*$|^none!important$/.test(m[1].trim())) problems.push(`animation not played exactly once: ${m[1].trim().slice(0, 50)}`);
   return problems;
 }
 
